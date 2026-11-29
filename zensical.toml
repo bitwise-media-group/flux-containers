@@ -63,6 +63,10 @@ nav = [
     { "plugin-barman-cloud" = "charts/plugin-barman-cloud.md" },
     { "renovate" = "charts/renovate.md" },
     { "secrets-store-sync-controller" = "charts/secrets-store-sync-controller.md" },
+    { "substrate-crds" = "charts/substrate-crds.md" },
+    { "substrate-podcert" = "charts/substrate-podcert.md" },
+    { "substrate-atelet" = "charts/substrate-atelet.md" },
+    { "substrate" = "charts/substrate.md" },
   ] },
   { "Reference" = [
     { "Tasks" = "reference/tasks.md" },

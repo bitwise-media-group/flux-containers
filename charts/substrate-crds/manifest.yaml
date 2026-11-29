@@ -1,0 +1,37 @@
+# Copyright 2026 BitWise Media Group Ltd
+# SPDX-License-Identifier: MIT
+apiVersion: mirror.patchy.bitwisemedia.uk/v1alpha1
+kind: Chart
+name: substrate-crds
+chart:
+  # Substrate publishes its charts unsigned (helm push to ghcr.io, no
+  # cosign signature, bundle or attestation) — documented gap. The
+  # constraint stays in the 1.0 minor: kagent's controller, Substrate's CRDs,
+  # control plane and workers must be upgraded together, so moving them is
+  # a reviewed platform release. Released with the other substrate-* charts
+  # on one version stream; the lockstep group bumps all four in one PR.
+  repo: oci://ghcr.io/kagent-dev/substrate/helm
+  name: substrate-crds
+  lockstep: substrate
+  version: "1.0.1"
+  versionConstraint: ">=1.0.1 <1.1.0"
+  verifyUpstream:
+    provider: none
+discovery:
+  # The namespace the agent-runtime component installs Substrate into
+  # (flux-manifests).
+  namespace: ate-system
+  valuesFiles: [values/discovery.yaml]
+  kubeVersion: "1.37.0"
+images:
+  # CRDs only: the chart renders no workloads.
+  allowEmpty: true
+  extra: []
+  exclude: []
+  verifyUpstream:
+    # The lint requires a rule even with no images; this one matches
+    # nothing today and documents how the project's images verify.
+    - match: "ghcr.io/kagent-dev/substrate/*"
+      provider: none
+publish:
+  chartRepo: charts/substrate-crds

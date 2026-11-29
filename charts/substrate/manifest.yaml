@@ -1,0 +1,63 @@
+# Copyright 2026 BitWise Media Group Ltd
+# SPDX-License-Identifier: MIT
+apiVersion: mirror.patchy.bitwisemedia.uk/v1alpha1
+kind: Chart
+name: substrate
+chart:
+  # Substrate publishes its charts unsigned (helm push to ghcr.io, no
+  # cosign signature, bundle or attestation) — documented gap. The
+  # constraint stays in the 1.0 minor: kagent's controller, Substrate's CRDs,
+  # control plane and workers must be upgraded together, so moving them is
+  # a reviewed platform release. Released with the other substrate-* charts
+  # on one version stream; the lockstep group bumps all four in one PR.
+  repo: oci://ghcr.io/kagent-dev/substrate/helm
+  name: substrate
+  lockstep: substrate
+  version: "1.0.1"
+  versionConstraint: ">=1.0.1 <1.1.0"
+  verifyUpstream:
+    provider: none
+discovery:
+  # The namespace the agent-runtime component installs Substrate into
+  # (flux-manifests).
+  namespace: ate-system
+  valuesFiles: [values/discovery.yaml]
+  kubeVersion: "1.37.0"
+images:
+  # No track rules: the component images are versioned in lockstep with the
+  # chart, and the chart pins its third-party images (RustFS, the AWS CLI
+  # and agentgateway) by digest.
+  extra: []
+  exclude: []
+  verifyUpstream:
+    # Substrate publishes its component images unsigned on ghcr.io (no
+    # cosign signature, bundle or attestation) — documented gap. The chart
+    # pins them to its appVersion, so they move only with a reviewed bump.
+    - match: "ghcr.io/kagent-dev/substrate/*"
+      provider: none
+    # agentgateway's images are keyless-signed by its release workflow.
+    - match: "cr.agentgateway.dev/*"
+      provider: cosign-keyless
+      certificateIdentityRegexp: "^https://github\\.com/agentgateway/agentgateway/"
+      certificateOidcIssuer: "https://token.actions.githubusercontent.com"
+    # RustFS (the bundled snapshot store) and the AWS CLI (its bucket
+    # initializer Job) are published unsigned on Docker Hub — documented
+    # gap. The chart pins both by digest.
+    - match: "docker.io/rustfs/*"
+      provider: none
+    - match: "docker.io/amazon/aws-cli*"
+      provider: none
+scan:
+  failOn: [CRITICAL, HIGH]
+  ignoreUnfixed: true
+  allowlist:
+    # Blocking findings are machine-transcribed into security/allowlist.yaml
+    # by `patchy mirror upgrade`; the PR review is where the risk is accepted.
+    generate: true
+    preamble: |
+      Substrate's components are Go binaries released in lockstep with the
+      chart; RustFS, the AWS CLI and agentgateway are pinned by digest in the
+      chart. An entry here means no fixed upstream build exists yet; the
+      chart upgrade is what clears it.
+publish:
+  chartRepo: charts/substrate

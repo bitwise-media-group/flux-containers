@@ -1,0 +1,17 @@
+# Copyright 2026 BitWise Media Group Ltd
+# SPDX-License-Identifier: MIT
+#
+# Discovery-only values: enable anything whose images must be mirrored, even
+# when a given cluster's runtime values (in flux-manifests) leave it off.
+# Runtime values do NOT live here.
+#
+# atelet as its own release, installed before the substrate chart (which
+# sets atelet.enabled: false), with snapshots in the bundled RustFS as
+# Substrate's README installs it, and the same preview gates as the
+# substrate release.
+preview: [PerTemplateSnapshotLocation, GoldenEgressPolicy]
+objectStore:
+  endpoint: http://rustfs.ate-system.svc:9000
+  region: us-east-1
+  pathStyle: true
+  credentialsSecret: rustfs-credentials

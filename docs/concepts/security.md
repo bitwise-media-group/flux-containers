@@ -41,10 +41,11 @@ Each manifest says how its upstream signs, and the verify stage checks it:
   images signed by the Kubernetes release promoter (external-dns, secrets-store-sync-controller).
 - **cosign key**: cert-manager's published project key, with sha512 payload digests.
 - **none**: a documented gap. Several upstreams publish unsigned charts (helm `https://` repositories behind
-  chart-releaser, and some OCI charts, among them agentgateway's), and some publish unsigned images (the ARC controller,
-  the AWS Load Balancer Controller, the `docker:dind` Docker Official Image, the Barman Cloud plugin and its sidecar).
-  These are declared as `provider: none` with a comment, and listed in every verify run, so the gap stays visible. For
-  those artifacts, the mirror's signature is the first provenance anything on the path gets.
+  chart-releaser, and some OCI charts, among them agentgateway's and Substrate's), and some publish unsigned images (the
+  ARC controller, the AWS Load Balancer Controller, the `docker:dind` Docker Official Image, the Barman Cloud plugin and
+  its sidecar, every Substrate image, and the RustFS and AWS CLI images Substrate bundles). These are declared as
+  `provider: none` with a comment, and listed in every verify run, so the gap stays visible. For those artifacts, the
+  mirror's signature is the first provenance anything on the path gets.
 
 The [catalogue](../charts/index.md) shows each chart's archive provenance, and each chart page shows the rule every
 image matched.
