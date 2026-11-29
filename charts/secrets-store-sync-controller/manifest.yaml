@@ -26,13 +26,14 @@ images:
   extra: []
   exclude: []
   verifyUpstream:
-    # registry.k8s.io images are keyless-signed by the kubernetes release
-    # promoter (same rule as external-dns). If signature serving regresses
-    # for this path, downgrade to provider: none with a comment.
+    # The kubernetes release promoter's keyless-signed promotion attestation
+    # (same rule and reasoning as external-dns: cosign >= 3.1.6 never falls
+    # back to the legacy .sig once attestation referrers exist).
     - match: "registry.k8s.io/secrets-store-sync/*"
       provider: cosign-keyless
       certificateIdentityRegexp: "^krel-trust@k8s-releng-prod\\.iam\\.gserviceaccount\\.com$"
       certificateOidcIssuer: "https://accounts.google.com"
+      attestationType: https://k8s.io/promo-tools/promotion/v1
 scan:
   failOn: [CRITICAL, HIGH]
   ignoreUnfixed: true

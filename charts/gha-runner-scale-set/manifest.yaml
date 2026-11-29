@@ -44,15 +44,17 @@ images:
   extra: []
   exclude: []
   verifyUpstream:
-    # actions/runner keyless-signs the runner image from its release workflow
-    # (SAN e.g. https://github.com/actions/runner/.github/workflows/release.yml
-    # @refs/heads/releases/m336 — the branch varies per release train, so match
-    # on the repo prefix). The signature is a sigstore bundle attached via OCI
-    # referrers rather than a .sig tag; cosign v3 resolves it either way.
+    # actions/runner publishes no image signature: its release workflow
+    # attaches keyless-signed SLSA build provenance as an OCI referrer (SAN
+    # e.g. https://github.com/actions/runner/.github/workflows/release.yml
+    # @refs/heads/releases/m338 — the branch varies per release train, so
+    # match on the repo prefix). cosign < 3.1.6 counted that attestation as
+    # a signature; verify it as the provenance it is.
     - match: "ghcr.io/actions/actions-runner:*"
       provider: cosign-keyless
       certificateIdentityRegexp: "^https://github.com/actions/runner/"
       certificateOidcIssuer: "https://token.actions.githubusercontent.com"
+      attestationType: https://slsa.dev/provenance/v1
     # The dind sidecar, pinned to a versioned `<version>-dind` tag in
     # values/discovery.yaml (containerMode dind's hardcoded, moving
     # `docker:dind` can't be published to an immutable mirror). Docker

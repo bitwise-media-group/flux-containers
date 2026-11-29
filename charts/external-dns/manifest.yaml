@@ -30,13 +30,17 @@ images:
   extra: []
   exclude: []
   verifyUpstream:
-    # registry.k8s.io images are keyless-signed by the kubernetes release
-    # promoter. If signature serving regresses for this path (the 2026 image
-    # signature routing change), downgrade to provider: none with a comment.
+    # The kubernetes release promoter (kpromo) attaches a keyless-signed
+    # promotion attestation to every image it promotes, as an OCI referrer
+    # beside the legacy .sig signature. cosign >= 3.1.6 stops at referrers
+    # that hold only attestations and never falls back to the .sig tag, so
+    # verify the attestation. It carries the same krel-trust identity, over
+    # the same digest.
     - match: "registry.k8s.io/external-dns/*"
       provider: cosign-keyless
       certificateIdentityRegexp: "^krel-trust@k8s-releng-prod\\.iam\\.gserviceaccount\\.com$"
       certificateOidcIssuer: "https://accounts.google.com"
+      attestationType: https://k8s.io/promo-tools/promotion/v1
 scan:
   failOn: [CRITICAL, HIGH]
   ignoreUnfixed: true
