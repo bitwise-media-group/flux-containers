@@ -49,7 +49,12 @@ jobs:
         env:
           BASE_REF: ${{ github.base_ref }}
         run: |
-          changed="$(git diff --name-only "origin/$BASE_REF"...HEAD -- charts/ artifacts/ | cut -d/ -f2 | sort -u | xargs)"
+          # An entry the pull request removes has nothing left to validate:
+          # keep only the changed entries whose manifest still exists.
+          changed="$(git diff --name-only "origin/$BASE_REF"...HEAD -- charts/ artifacts/ | cut -d/ -f1,2 | sort -u |
+            while read -r dir; do
+              if [ -f "$dir/manifest.yaml" ]; then basename "$dir"; fi
+            done | xargs)"
           # A patchy.yaml change affects every entry.
           if ! git diff --quiet "origin/$BASE_REF"...HEAD -- patchy.yaml; then
             changed="--all"
