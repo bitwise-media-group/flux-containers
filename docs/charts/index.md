@@ -25,6 +25,7 @@ findings** counts the entries in `security/allowlist.yaml`. Each entry is an acc
 | Databases               | [cloudnative-pg](cloudnative-pg.md) + [plugin-barman-cloud](plugin-barman-cloud.md)                                                                                          |
 | Agent runtime           | [agentgateway-crds](agentgateway-crds.md) + [agentgateway](agentgateway.md) (lockstep `agentgateway`)                                                                        |
 | Agent runtime           | [substrate-crds](substrate-crds.md) + [substrate-podcert](substrate-podcert.md) + [substrate-atelet](substrate-atelet.md) + [substrate](substrate.md) (lockstep `substrate`) |
+| Agent runtime           | [kagent-crds](kagent-crds.md) + [kagent](kagent.md) (lockstep `kagent`)                                                                                                      |
 | Automation              | [renovate](renovate.md)                                                                                                                                                      |
 
 ## What each chart page shows

@@ -1,0 +1,40 @@
+chart:
+  name: kagent
+  version: 1.0.1
+  upstreamTgzSha256: edb0c2bbfa3e440cd7f47307f80e6048a275c88519c5339dfebfed65998fef41
+images:
+  - source: ghcr.io/kagent-dev/kagent/claude-harness:1.0.1
+    digest: sha256:111d28bc8552469b028d91ecd2352c9d44811aba07be12b1e6868db7948f904e
+    targets:
+      google: us-central1-docker.pkg.dev/o-foundation-7e43/platform/images/ghcr.io/kagent-dev/kagent/claude-harness:1.0.1
+    platforms: ["linux/amd64", "linux/arm64"]
+  - source: ghcr.io/kagent-dev/kagent/codex-harness:1.0.1
+    digest: sha256:6885f229b4ee70c9babf37f89ef5d93438eab049875e5bc129799fef6e4cfd19
+    targets:
+      google: us-central1-docker.pkg.dev/o-foundation-7e43/platform/images/ghcr.io/kagent-dev/kagent/codex-harness:1.0.1
+    platforms: ["linux/amd64", "linux/arm64"]
+  - source: ghcr.io/kagent-dev/kagent/controller:1.0.1
+    digest: sha256:5d1c898971de419384144894c5406faaf88bcb34fdfd7698d071e9a757136318
+    targets:
+      google: us-central1-docker.pkg.dev/o-foundation-7e43/platform/images/ghcr.io/kagent-dev/kagent/controller:1.0.1
+    platforms: ["linux/amd64", "linux/arm64"]
+  - source: ghcr.io/kagent-dev/kagent/golang-adk:1.0.1
+    digest: sha256:d3b1151d39c529a6f921a58a995ff699963012001d2e5075f69bf613abebc24d
+    targets:
+      google: us-central1-docker.pkg.dev/o-foundation-7e43/platform/images/ghcr.io/kagent-dev/kagent/golang-adk:1.0.1
+    platforms: ["linux/amd64", "linux/arm64"]
+  - source: ghcr.io/kagent-dev/kagent/tools:0.3.0
+    digest: sha256:cb89eb76216195a90cac73846b447525b6e6e33e45154d1ded9621bf11340315
+    targets:
+      google: us-central1-docker.pkg.dev/o-foundation-7e43/platform/images/ghcr.io/kagent-dev/kagent/tools:0.3.0
+    platforms: ["linux/amd64", "linux/arm64"]
+  - source: ghcr.io/kagent-dev/kagent/ui:1.0.1
+    digest: sha256:ce5c3a9a05d1292afa3d94c3aaf1547feac4389fe4181840acb8d54179da6128
+    targets:
+      google: us-central1-docker.pkg.dev/o-foundation-7e43/platform/images/ghcr.io/kagent-dev/kagent/ui:1.0.1
+    platforms: ["linux/amd64", "linux/arm64"]
+  - source: ghcr.io/kagent-dev/substrate/ateworker-gvisor:v1.0.1
+    digest: sha256:97ca74cd2cabc3fd28ac67790ed3b1f25b7b4247709a316ff374a428822c420e
+    targets:
+      google: us-central1-docker.pkg.dev/o-foundation-7e43/platform/images/ghcr.io/kagent-dev/substrate/ateworker-gvisor:v1.0.1
+    platforms: ["linux/amd64", "linux/arm64"]

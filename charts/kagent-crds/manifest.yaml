@@ -1,0 +1,36 @@
+# Copyright 2026 BitWise Media Group Ltd
+# SPDX-License-Identifier: MIT
+apiVersion: mirror.patchy.bitwisemedia.uk/v1alpha1
+kind: Chart
+name: kagent-crds
+chart:
+  # kagent publishes its charts unsigned (helm push to ghcr.io, no cosign
+  # signature, bundle or attestation) — documented gap. The constraint
+  # stays in the 1.0 minor: kagent and Substrate must be upgraded together.
+  # Released with the kagent chart on one version stream; the lockstep
+  # group bumps both in one PR.
+  repo: oci://ghcr.io/kagent-dev/kagent/helm
+  name: kagent-crds
+  lockstep: kagent
+  version: "1.0.1"
+  versionConstraint: ">=1.0.1 <1.1.0"
+  verifyUpstream:
+    provider: none
+discovery:
+  # The namespace the agent-runtime component installs kagent into
+  # (flux-manifests).
+  namespace: kagent
+  valuesFiles: [values/discovery.yaml]
+  kubeVersion: "1.37.0"
+images:
+  # CRDs only: the chart renders no workloads.
+  allowEmpty: true
+  extra: []
+  exclude: []
+  verifyUpstream:
+    # The lint requires a rule even with no images; this one matches
+    # nothing today and documents how the project's images verify.
+    - match: "ghcr.io/kagent-dev/kagent/*"
+      provider: none
+publish:
+  chartRepo: charts/kagent-crds
