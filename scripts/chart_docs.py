@@ -538,9 +538,6 @@ def render_table(rows: list[Row], base: str) -> str:
 
 def render_values(chart: Chart) -> str:
     values_path = chart.vendor_dir / "values.yaml"
-    if not values_path.is_file():
-        # Some CRD-only charts ship no values.yaml at all (substrate-crds).
-        return "The vendored chart ships no `values.yaml`: it takes no values."
     text = values_path.read_text(encoding="utf-8")
     data = yaml.safe_load(text) or {}
     docs = scan_comments(text)
