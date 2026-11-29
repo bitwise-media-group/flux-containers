@@ -1,0 +1,5 @@
+chart:
+  name: agentgateway-crds
+  version: v1.7.0
+  upstreamTgzSha256: abf0327cd44f89bc263d86f155db4094166cb2e6b920805bcf879d426ecd6d91
+images: []

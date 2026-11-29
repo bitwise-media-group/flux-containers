@@ -23,6 +23,7 @@ findings** counts the entries in `security/allowlist.yaml`. Each entry is an acc
 | Observability           | [kube-prometheus-stack](kube-prometheus-stack.md), [opentelemetry-collector](opentelemetry-collector.md)                                 |
 | Node provisioning       | [karpenter](karpenter.md)                                                                                                                |
 | Databases               | [cloudnative-pg](cloudnative-pg.md) + [plugin-barman-cloud](plugin-barman-cloud.md)                                                      |
+| Agent runtime           | [agentgateway-crds](agentgateway-crds.md) + [agentgateway](agentgateway.md) (lockstep `agentgateway`)                                    |
 | Automation              | [renovate](renovate.md)                                                                                                                  |
 
 ## What each chart page shows

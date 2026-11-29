@@ -37,14 +37,14 @@ Each manifest says how its upstream signs, and the verify stage checks it:
 
 - **cosign keyless**: flux-operator / fluxcd, kyverno (signatures in `ghcr.io/kyverno/signatures`), cilium, dex, the
   OpenTelemetry collector, the actions runner, karpenter (chart and controller), renovate, CloudNativePG (the charts,
-  the operator and the PostgreSQL images), and the `registry.k8s.io` images signed by the Kubernetes release promoter
-  (external-dns, secrets-store-sync-controller).
+  the operator and the PostgreSQL images), the agentgateway controller and proxy images, and the `registry.k8s.io`
+  images signed by the Kubernetes release promoter (external-dns, secrets-store-sync-controller).
 - **cosign key**: cert-manager's published project key, with sha512 payload digests.
 - **none**: a documented gap. Several upstreams publish unsigned charts (helm `https://` repositories behind
-  chart-releaser, and some OCI charts), and a few publish unsigned images (the ARC controller, the AWS Load Balancer
-  Controller, the `docker:dind` Docker Official Image, the Barman Cloud plugin and its sidecar). These are declared as
-  `provider: none` with a comment, and listed in every verify run, so the gap stays visible. For those artifacts, the
-  mirror's signature is the first provenance anything on the path gets.
+  chart-releaser, and some OCI charts, among them agentgateway's), and some publish unsigned images (the ARC controller,
+  the AWS Load Balancer Controller, the `docker:dind` Docker Official Image, the Barman Cloud plugin and its sidecar).
+  These are declared as `provider: none` with a comment, and listed in every verify run, so the gap stays visible. For
+  those artifacts, the mirror's signature is the first provenance anything on the path gets.
 
 The [catalogue](../charts/index.md) shows each chart's archive provenance, and each chart page shows the rule every
 image matched.
