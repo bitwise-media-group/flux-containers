@@ -1,0 +1,71 @@
+# Copyright 2026 BitWise Media Group Ltd
+# SPDX-License-Identifier: MIT
+apiVersion: mirror.patchy.bitwisemedia.uk/v1alpha1
+kind: Chart
+name: cloudnative-pg
+chart:
+  # The OCI chart is keyless-signed by the cloudnative-pg/charts release
+  # workflow. The constraint stays in the 0.29 minor: each chart minor ships
+  # a new operator minor and its CRDs, which flux-manifests'
+  # CLOUDNATIVE_PG_SEMVER (components/cloudnative-pg) bounds the same way —
+  # raise both together as a reviewed platform release.
+  repo: oci://ghcr.io/cloudnative-pg/charts
+  name: cloudnative-pg
+  version: "0.29.2"
+  versionConstraint: ">=0.29.2 <0.30.0"
+  verifyUpstream:
+    provider: cosign-keyless
+    certificateIdentityRegexp: "^https://github\\.com/cloudnative-pg/charts/"
+    certificateOidcIssuer: "https://token.actions.githubusercontent.com"
+discovery:
+  # The namespace the cloudnative-pg component deploys into (flux-manifests
+  # components/cloudnative-pg), not the chart's default.
+  namespace: cnpg-system
+  valuesFiles: [values/discovery.yaml]
+  kubeVersion: "1.34.0"
+images:
+  # No track rules for the operator: its image is versioned in lockstep with
+  # the chart (tag = appVersion), so the chart pin is what moves it.
+  extra:
+    # The platform's ClusterImageCatalog "postgresql" (flux-manifests
+    # components/cloudnative-pg/common/resourceset-catalog.yaml): one
+    # standard-trixie image per supported major, copied from upstream's
+    # catalog-standard-trixie at its 2026-11-16 build. The operator launches
+    # them as the instance pods of an application's Cluster, so helm
+    # template never sees them. Tags are by build timestamp and never move;
+    # bump all four here and in the catalog together.
+    - image: "ghcr.io/cloudnative-pg/postgresql:15.20-202611160820-standard-trixie"
+      reason: PostgreSQL 15 instance image, named by the platform's ClusterImageCatalog
+    - image: "ghcr.io/cloudnative-pg/postgresql:16.16-202611160820-standard-trixie"
+      reason: PostgreSQL 16 instance image, named by the platform's ClusterImageCatalog
+    - image: "ghcr.io/cloudnative-pg/postgresql:17.12-202611160820-standard-trixie"
+      reason: PostgreSQL 17 instance image, named by the platform's ClusterImageCatalog
+    - image: "ghcr.io/cloudnative-pg/postgresql:18.7-202611160820-standard-trixie"
+      reason: PostgreSQL 18 instance image, named by the platform's ClusterImageCatalog
+  exclude: []
+  verifyUpstream:
+    # The operator image is keyless-signed by the cloudnative-pg release
+    # workflow; the PostgreSQL images by the postgres-containers build.
+    - match: "ghcr.io/cloudnative-pg/cloudnative-pg*"
+      provider: cosign-keyless
+      certificateIdentityRegexp: "^https://github\\.com/cloudnative-pg/cloudnative-pg/"
+      certificateOidcIssuer: "https://token.actions.githubusercontent.com"
+    - match: "ghcr.io/cloudnative-pg/postgresql*"
+      provider: cosign-keyless
+      certificateIdentityRegexp: "^https://github\\.com/cloudnative-pg/postgres-containers/"
+      certificateOidcIssuer: "https://token.actions.githubusercontent.com"
+scan:
+  failOn: [CRITICAL, HIGH]
+  ignoreUnfixed: true
+  allowlist:
+    # Blocking findings are machine-transcribed into security/allowlist.yaml
+    # by `patchy mirror upgrade`; the PR review is where the risk is accepted.
+    generate: true
+    preamble: |
+      The operator is a single Go binary on a distroless base; the
+      PostgreSQL images are Debian trixie with PostgreSQL and its standard
+      extensions. An entry here means no fixed upstream build exists yet:
+      the operator's clears with a chart bump, a PostgreSQL image's with
+      the next catalog build.
+publish:
+  chartRepo: charts/cloudnative-pg

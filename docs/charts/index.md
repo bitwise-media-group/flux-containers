@@ -22,6 +22,7 @@ findings** counts the entries in `security/allowlist.yaml`. Each entry is an acc
 | CI runners              | [gha-runner-scale-set-controller](gha-runner-scale-set-controller.md) + [gha-runner-scale-set](gha-runner-scale-set.md) (lockstep `arc`) |
 | Observability           | [kube-prometheus-stack](kube-prometheus-stack.md), [opentelemetry-collector](opentelemetry-collector.md)                                 |
 | Node provisioning       | [karpenter](karpenter.md)                                                                                                                |
+| Databases               | [cloudnative-pg](cloudnative-pg.md) + [plugin-barman-cloud](plugin-barman-cloud.md)                                                      |
 | Automation              | [renovate](renovate.md)                                                                                                                  |
 
 ## What each chart page shows

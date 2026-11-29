@@ -1,0 +1,19 @@
+# Copyright 2026 BitWise Media Group Ltd
+# SPDX-License-Identifier: MIT
+#
+# Discovery-only values: enable anything whose images must be mirrored, even
+# when a given cluster's runtime values (in flux-manifests) leave it off.
+# Runtime values do NOT live here.
+#
+# The platform's shape (flux-manifests components/cloudnative-pg): the CRDs
+# from the chart's templates and a cluster-wide operator. The monitoring
+# switches render no images either way; they stay off as the runtime has
+# them, so the render carries no PodMonitor or dashboard ConfigMap.
+crds:
+  create: true
+config:
+  clusterWide: true
+monitoring:
+  podMonitorEnabled: false
+  grafanaDashboard:
+    create: false

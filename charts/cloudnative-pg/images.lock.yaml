@@ -1,0 +1,30 @@
+chart:
+  name: cloudnative-pg
+  version: 0.29.2
+  upstreamTgzSha256: 9df3f074ecaa8af10277ad155899470618ea9a565d7c7c48187bdc7887655960
+images:
+  - source: ghcr.io/cloudnative-pg/cloudnative-pg:1.30.2
+    digest: sha256:f96f6be3d81ec93819b443c665c575c609342fca840df90d4d87dae314a5b913
+    targets:
+      google: us-central1-docker.pkg.dev/o-foundation-7e43/platform/images/ghcr.io/cloudnative-pg/cloudnative-pg:1.30.2
+    platforms: ["linux/amd64", "linux/arm64"]
+  - source: ghcr.io/cloudnative-pg/postgresql:15.20-202611160820-standard-trixie
+    digest: sha256:811ff8a5a3d5c56bc0b6a3ff78792927d559277eccf724c25eff9853e5144b4f
+    targets:
+      google: us-central1-docker.pkg.dev/o-foundation-7e43/platform/images/ghcr.io/cloudnative-pg/postgresql:15.20-202611160820-standard-trixie
+    platforms: ["linux/amd64", "linux/arm64"]
+  - source: ghcr.io/cloudnative-pg/postgresql:16.16-202611160820-standard-trixie
+    digest: sha256:0848a2f80eb48d9bff76857ce988a6053b4120e7ecbdc4414e24cb1cd2df0754
+    targets:
+      google: us-central1-docker.pkg.dev/o-foundation-7e43/platform/images/ghcr.io/cloudnative-pg/postgresql:16.16-202611160820-standard-trixie
+    platforms: ["linux/amd64", "linux/arm64"]
+  - source: ghcr.io/cloudnative-pg/postgresql:17.12-202611160820-standard-trixie
+    digest: sha256:b6d31545fc2c500cc56af2cff91bbc37408deff6815b84446da0a2c9a54b3d1c
+    targets:
+      google: us-central1-docker.pkg.dev/o-foundation-7e43/platform/images/ghcr.io/cloudnative-pg/postgresql:17.12-202611160820-standard-trixie
+    platforms: ["linux/amd64", "linux/arm64"]
+  - source: ghcr.io/cloudnative-pg/postgresql:18.7-202611160820-standard-trixie
+    digest: sha256:37fdeea29a4d3ed14570f719488ba55bd21e8975eaea864be5ce74d25a9a13de
+    targets:
+      google: us-central1-docker.pkg.dev/o-foundation-7e43/platform/images/ghcr.io/cloudnative-pg/postgresql:18.7-202611160820-standard-trixie
+    platforms: ["linux/amd64", "linux/arm64"]
