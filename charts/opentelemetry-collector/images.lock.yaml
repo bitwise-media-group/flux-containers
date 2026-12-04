@@ -1,7 +1,7 @@
 chart:
   name: opentelemetry-collector
-  version: 0.184.1
-  upstreamTgzSha256: ab07cfea3204acffde02d235609b8f1f34442c3a6371e4b26ba388318565b6b0
+  version: 0.184.3
+  upstreamTgzSha256: 1b6b33cd1d60668dde57548c267bf59a033dec725c8a0aa24992b193d19b585a
 images:
   - source: ghcr.io/open-telemetry/opentelemetry-collector-releases/opentelemetry-collector-contrib:0.166.0
     digest: sha256:3e18fe04181de50bdd72e23ad4a4d6214b54351e63d496f1c58127cc4541ad7f
