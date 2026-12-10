@@ -1,10 +1,10 @@
 chart:
   name: karpenter
-  version: 1.15.3
-  upstreamTgzSha256: 010cde1735aa362eef58b85eb7d8bdd99df2a17e4f30b33a6f7489ff123df400
+  version: 1.15.4
+  upstreamTgzSha256: 0daed22a41390e042752498b2d5cdafc67a7f32a85e6872cecd42f330051e862
 images:
-  - source: public.ecr.aws/karpenter/controller:1.15.3@sha256:37ae6d1349563d71c2fae7de721dece50b5cf9701e48aa4646f95be7297b4814
-    digest: sha256:37ae6d1349563d71c2fae7de721dece50b5cf9701e48aa4646f95be7297b4814
+  - source: public.ecr.aws/karpenter/controller:1.15.4@sha256:b3d0fa588cfe130f92ad21eab538cf88ce77fe72a1747b515b42b1b5de0fbedf
+    digest: sha256:b3d0fa588cfe130f92ad21eab538cf88ce77fe72a1747b515b42b1b5de0fbedf
     targets:
-      google: us-central1-docker.pkg.dev/o-foundation-7e43/platform/images/public.ecr.aws/karpenter/controller:1.15.3
+      google: us-central1-docker.pkg.dev/o-foundation-7e43/platform/images/public.ecr.aws/karpenter/controller:1.15.4
     platforms: ["linux/amd64", "linux/arm64"]
