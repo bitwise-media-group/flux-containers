@@ -1,10 +1,10 @@
 chart:
   name: aws-load-balancer-controller
-  version: 3.7.0
-  upstreamTgzSha256: 18cf3fd4e3281cf52a4d925435ad1f85a4a7659e16ec83163edcaf333345d867
+  version: 3.7.1
+  upstreamTgzSha256: 83762613c929c5b736877fcfb31916360f38e69f4317f5d1f5f212061f2c82bf
 images:
-  - source: public.ecr.aws/eks/aws-load-balancer-controller:v3.7.0
-    digest: sha256:abb2f486bfc041d1dba6c8171f04d00f17b1050184d24eade8bb4472aa69897b
+  - source: public.ecr.aws/eks/aws-load-balancer-controller:v3.7.1
+    digest: sha256:3b1fefd03bd43924976913851073826f690c80c78d9a03f2ee4b605bb6c8bcc4
     targets:
-      google: us-central1-docker.pkg.dev/o-foundation-7e43/platform/images/public.ecr.aws/eks/aws-load-balancer-controller:v3.7.0
+      google: us-central1-docker.pkg.dev/o-foundation-7e43/platform/images/public.ecr.aws/eks/aws-load-balancer-controller:v3.7.1
     platforms: ["linux/amd64", "linux/arm64"]
