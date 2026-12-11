@@ -1,10 +1,10 @@
 chart:
   name: flux-operator
-  version: 0.64.0
-  upstreamTgzSha256: c7499bef6c5efcebaaeeef13de3d23ca6a5b4cd7c8a7f44a820ee16e804e2944
+  version: 0.65.0
+  upstreamTgzSha256: 0e696f83c9b24a0b9af8d623063b4313a244edd1717bdc3318392ffcba8ac9d0
 images:
-  - source: ghcr.io/controlplaneio-fluxcd/flux-operator:v0.64.0
-    digest: sha256:7f60122c5f07c51972ba86635783c5bcc6d450dea5d6f8291362efb1d81463e8
+  - source: ghcr.io/controlplaneio-fluxcd/flux-operator:v0.65.0
+    digest: sha256:5621f0e4df2aa9864ca3419ab60a288d7ccc413d546e72d21eb29d037bc2c464
     targets:
-      google: us-central1-docker.pkg.dev/o-foundation-7e43/platform/images/ghcr.io/controlplaneio-fluxcd/flux-operator:v0.64.0
+      google: us-central1-docker.pkg.dev/o-foundation-7e43/platform/images/ghcr.io/controlplaneio-fluxcd/flux-operator:v0.65.0
     platforms: ["linux/amd64", "linux/arm64"]
