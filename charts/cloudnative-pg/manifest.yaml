@@ -11,7 +11,7 @@ chart:
   # raise both together as a reviewed platform release.
   repo: oci://ghcr.io/cloudnative-pg/charts
   name: cloudnative-pg
-  version: "0.29.2"
+  version: "0.30.0"
   versionConstraint: ">=0.29.2 <0.30.0"
   verifyUpstream:
     provider: cosign-keyless
