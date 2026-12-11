@@ -145,7 +145,7 @@ metadata:
     actions.github.com/scale-set-name: gha-runner-scale-set
     actions.github.com/scale-set-namespace: arc-runners
   annotations:
-    actions.github.com/values-hash: 757652c56eecf221cc5db2687255e1e60c8ec3eb58e351670852e40abe24e68
+    actions.github.com/values-hash: f9a428e1730bc0fa430f5ce07773f525d60233d01b1c2a732f7b2b5b0a735c5
     actions.github.com/cleanup-manager-role-binding: gha-runner-scale-set-gha-rs-manager
     actions.github.com/cleanup-manager-role-name: gha-runner-scale-set-gha-rs-manager
     actions.github.com/cleanup-no-permission-service-account-name: gha-runner-scale-set-gha-rs-no-permission
@@ -169,7 +169,7 @@ spec:
         - /home/runner/tmpDir/
         command:
         - cp
-        image: ghcr.io/actions/actions-runner:2.338.2
+        image: ghcr.io/actions/actions-runner:2.339.0
         name: init-dind-externals
         volumeMounts:
         - mountPath: /home/runner/tmpDir
@@ -207,7 +207,7 @@ spec:
         command: 
           - /home/runner/run.sh
         image: 
-          ghcr.io/actions/actions-runner:2.338.2
+          ghcr.io/actions/actions-runner:2.339.0
         env:
           - 
             name: DOCKER_HOST
