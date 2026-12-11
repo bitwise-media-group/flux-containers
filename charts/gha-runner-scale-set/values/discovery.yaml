@@ -45,7 +45,7 @@ template:
     containers:
       - name: runner
         # renovate: datasource=docker depName=ghcr.io/actions/actions-runner
-        image: &runner ghcr.io/actions/actions-runner:2.338.2
+        image: &runner ghcr.io/actions/actions-runner:2.339.0
         command: ["/home/runner/run.sh"]
         env:
           - name: DOCKER_HOST
