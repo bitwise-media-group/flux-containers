@@ -1,25 +1,25 @@
 chart:
   name: flux-instance
-  version: 0.64.0
-  upstreamTgzSha256: 07c43a8ea9f8aa2203fbc6701203362141b63df2346f02eb55646415b9d7bba6
+  version: 0.65.0
+  upstreamTgzSha256: 375b74cf27be7ae36cc3e5d5fe14fb75741f44e104f87082c057e85e7500bb86
 images:
-  - source: ghcr.io/fluxcd/helm-controller:v1.7.2
-    digest: sha256:cc944eff709767f9a4d22de6b52dfa330f872962465868ed7787320b056b84f8
+  - source: ghcr.io/fluxcd/helm-controller:v1.7.3
+    digest: sha256:c242ddc0cc273b3c9c40081e67245c5f3e943f24276792938a3185418f9d4ebd
     targets:
-      google: us-central1-docker.pkg.dev/o-foundation-7e43/platform/images/ghcr.io/fluxcd/helm-controller:v1.7.2
+      google: us-central1-docker.pkg.dev/o-foundation-7e43/platform/images/ghcr.io/fluxcd/helm-controller:v1.7.3
     platforms: ["linux/amd64", "linux/arm", "linux/arm64"]
-  - source: ghcr.io/fluxcd/kustomize-controller:v1.10.2
-    digest: sha256:e122808057ef0f6a3cb7fbd8e256b5a528d8a59f41d237f2d6664f54481c26d9
+  - source: ghcr.io/fluxcd/kustomize-controller:v1.10.3
+    digest: sha256:1602681c9415de22d3dd9164b9e12713716e82856e1010c383b5f6dd3d5ccf4d
     targets:
-      google: us-central1-docker.pkg.dev/o-foundation-7e43/platform/images/ghcr.io/fluxcd/kustomize-controller:v1.10.2
+      google: us-central1-docker.pkg.dev/o-foundation-7e43/platform/images/ghcr.io/fluxcd/kustomize-controller:v1.10.3
     platforms: ["linux/amd64", "linux/arm", "linux/arm64"]
-  - source: ghcr.io/fluxcd/notification-controller:v1.10.1
-    digest: sha256:229b0685768aec0adf7f0d9536890c93bcffc06b17336e1c1fdd4372c4c27dca
+  - source: ghcr.io/fluxcd/notification-controller:v1.10.2
+    digest: sha256:74d21c931e072ab5ec8880f4b83a1cc3d243e530b20633183deea125a1069098
     targets:
-      google: us-central1-docker.pkg.dev/o-foundation-7e43/platform/images/ghcr.io/fluxcd/notification-controller:v1.10.1
+      google: us-central1-docker.pkg.dev/o-foundation-7e43/platform/images/ghcr.io/fluxcd/notification-controller:v1.10.2
     platforms: ["linux/amd64", "linux/arm", "linux/arm64"]
-  - source: ghcr.io/fluxcd/source-controller:v1.10.2
-    digest: sha256:1405a9e460833df9aff920664243c0df271f42be05e0bf38db31d2b7e9ebbaab
+  - source: ghcr.io/fluxcd/source-controller:v1.10.3
+    digest: sha256:bd319b86a104e1e9ead3b72031f6c34effb667d05392e5ac6dda2b3ada53637d
     targets:
-      google: us-central1-docker.pkg.dev/o-foundation-7e43/platform/images/ghcr.io/fluxcd/source-controller:v1.10.2
+      google: us-central1-docker.pkg.dev/o-foundation-7e43/platform/images/ghcr.io/fluxcd/source-controller:v1.10.3
     platforms: ["linux/amd64", "linux/arm", "linux/arm64"]
