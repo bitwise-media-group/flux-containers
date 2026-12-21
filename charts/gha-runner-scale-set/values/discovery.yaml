@@ -45,7 +45,7 @@ template:
     containers:
       - name: runner
         # renovate: datasource=docker depName=ghcr.io/actions/actions-runner
-        image: &runner ghcr.io/actions/actions-runner:2.338.2
+        image: &runner ghcr.io/actions/actions-runner:2.339.1
         command: ["/home/runner/run.sh"]
         env:
           - name: DOCKER_HOST
@@ -67,7 +67,7 @@ template:
             mountPath: /home/runner/tmpDir
       - name: dind
         # renovate: datasource=docker depName=docker.io/library/docker
-        image: docker.io/library/docker:29.10.1-dind
+        image: docker.io/library/docker:29.10.2-dind
         args:
           - dockerd
           - --host=unix:///var/run/docker.sock
