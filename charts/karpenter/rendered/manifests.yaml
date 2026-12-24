@@ -325,6 +325,15 @@ spec:
                 EC2NodeClassSpec is the top level specification for the AWS Karpenter Provider.
                 This will contain configuration necessary to launch instances in AWS.
               properties:
+                amiDriftAction:
+                  description: |-
+                    AMIDriftAction controls how Karpenter resolves AMI drift. ReplaceNode, the default, replaces the node.
+                    ReplaceRootVolume replaces the instance's root volume from the new AMI in place, when AMI drift is the
+                    only drift and every in-place check passes; otherwise the node is replaced.
+                  enum:
+                    - ReplaceNode
+                    - ReplaceRootVolume
+                  type: string
                 amiFamily:
                   description: |-
                     AMIFamily dictates the UserData format and default BlockDeviceMappings used when generating launch templates.
@@ -374,6 +383,7 @@ spec:
                         description: |-
                           Name is the ami name in EC2.
                           This value is the name field, which is different from the name tag.
+                        minLength: 1
                         type: string
                       owner:
                         description: |-
@@ -382,6 +392,7 @@ spec:
                         type: string
                       ssmParameter:
                         description: SSMParameter is the name (or ARN) of the SSM parameter containing the Image ID.
+                        minLength: 1
                         type: string
                       tags:
                         additionalProperties:
@@ -390,6 +401,7 @@ spec:
                           Tags is a map of key/value tags used to select amis.
                           Specifying '*' for a value selects all values for a given tag key.
                         maxProperties: 20
+                        minProperties: 1
                         type: object
                         x-kubernetes-validations:
                           - message: empty tag keys or values aren't supported
@@ -431,24 +443,28 @@ spec:
                             type: boolean
                           iops:
                             description: |-
-                              IOPS is the number of I/O operations per second (IOPS). For gp3, io1, and io2 volumes,
+                              IOPS is the number of I/O operations per second (IOPS). For gp3, gp3a, io1, io2, and io2a volumes,
                               this represents the number of IOPS that are provisioned for the volume. For
                               gp2 volumes, this represents the baseline performance of the volume and the
                               rate at which the volume accumulates I/O credits for bursting.
 
                               The following are the supported values for each volume type:
 
-                                 * gp3: 3,000-16,000 IOPS
+                                 * gp3: 3,000-80,000 IOPS
+
+                                 * gp3a: 1,000-80,000 IOPS
 
                                  * io1: 100-64,000 IOPS
 
-                                 * io2: 100-64,000 IOPS
+                                 * io2: 100-256,000 IOPS
 
-                              For io1 and io2 volumes, we guarantee 64,000 IOPS only for Instances built
-                              on the Nitro System (https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/instance-types.html#ec2-nitro-instances).
+                                 * io2a: 100-256,000 IOPS
+
+                              For io1 volumes, we guarantee 64,000 IOPS and for io2 and io2a volumes 256,000 IOPS only
+                              for Instances built on the Nitro System (https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/instance-types.html#ec2-nitro-instances).
                               Other instance families guarantee performance up to 32,000 IOPS.
 
-                              This parameter is supported for io1, io2, and gp3 volumes only. This parameter
+                              This parameter is supported for io1, io2, io2a, gp3, and gp3a volumes only. This parameter
                               is not supported for gp2, st1, sc1, or standard volumes.
                             format: int64
                             type: integer
@@ -460,8 +476,8 @@ spec:
                             type: string
                           throughput:
                             description: |-
-                              Throughput to provision for a gp3 volume, with a maximum of 1,000 MiB/s.
-                              Valid Range: Minimum value of 125. Maximum value of 1000.
+                              Throughput to provision for a gp3 or gp3a volume, with a maximum of 2,000 MiB/s.
+                              Valid Range: Minimum value of 125. Maximum value of 2000.
                             format: int64
                             type: integer
                           volumeInitializationRate:
@@ -477,19 +493,33 @@ spec:
                             type: integer
                           volumeSize:
                             description: |-
-                              VolumeSize in `Gi`, `G`, `Ti`, or `T`. You must specify either a snapshot ID or
-                              a volume size. The following are the supported volumes sizes for each volume
+                              VolumeSize is a quantity in `Gi`, `G`, `Ti`, or `T`, or a CEL expression evaluated per instance type
+                              to compute the volume size. Expressions may reference instance_type, vcpus, memory_mib, default_enis,
+                              ips_per_eni, and max_pods, and require the NodeClassCEL feature gate. Numeric expression results are
+                              interpreted as GiB, truncated to a whole number, and must be between 1 and 59000. You must specify
+                              either a snapshot ID or a volume size. The following are the supported volume sizes for each volume
                               type:
 
-                                 * gp2 and gp3: 1-16,384
+                                 * gp2: 1-16,384
 
-                                 * io1 and io2: 4-16,384
+                                 * gp3: 1-65,536
+
+                                 * gp3a: 1-65,536
+
+                                 * io1: 4-16,384
+
+                                 * io2: 4-65,536
+
+                                 * io2a: 4-65,536
 
                                  * st1 and sc1: 125-16,384
 
                                  * standard: 1-1,024
-                            pattern: ^((?:[1-9][0-9]{0,3}|[1-4][0-9]{4}|[5][0-8][0-9]{3}|59000)Gi|(?:[1-9][0-9]{0,3}|[1-5][0-9]{4}|[6][0-3][0-9]{3}|64000)G|([1-9]||[1-5][0-7]|58)Ti|([1-9]||[1-5][0-9]|6[0-3]|64)T)$
+                            maxLength: 512
                             type: string
+                            x-kubernetes-validations:
+                              - message: volumeSize must be a quantity in Gi, G, Ti, or T, or a CEL expression referencing an instance type variable
+                                rule: self.matches('^((?:[1-9][0-9]{0,3}|[1-5][0-9]{4}|6[0-4][0-9]{3}|65[0-4][0-9]{2}|655[0-2][0-9]|6553[0-6])Gi|(?:[1-9][0-9]{0,3}|[1-6][0-9]{4}|70[0-2][0-9]{2}|703[0-5][0-9]|7036[0-8])G|(?:[1-9]|[1-5][0-9]|6[0-4])Ti|(?:[1-9]|[1-6][0-9]|70)T)$') || self.matches('instance_type|vcpus|memory_mib|default_enis|ips_per_eni|max_pods')
                           volumeType:
                             description: |-
                               VolumeType of the block device.
@@ -499,10 +529,12 @@ spec:
                               - standard
                               - io1
                               - io2
+                              - io2a
                               - gp2
                               - sc1
                               - st1
                               - gp3
+                              - gp3a
                             type: string
                         type: object
                         x-kubernetes-validations:
@@ -510,6 +542,8 @@ spec:
                             rule: has(self.snapshotID) || has(self.volumeSize)
                           - message: snapshotID must be set when volumeInitializationRate is set
                             rule: '!has(self.volumeInitializationRate) || (has(self.snapshotID) && self.snapshotID != '''')'
+                          - message: iops must be set when volumeType is io1, io2, or io2a
+                            rule: '!has(self.volumeType) || !(self.volumeType in [''io1'', ''io2'', ''io2a'']) || has(self.iops)'
                       rootVolume:
                         description: |-
                           RootVolume is a flag indicating if this device is mounted as kubelet root dir. You can
@@ -548,6 +582,7 @@ spec:
                           Tags is a map of key/value tags used to select capacity reservations.
                           Specifying '*' for a value selects all values for a given tag key.
                         maxProperties: 20
+                        minProperties: 1
                         type: object
                         x-kubernetes-validations:
                           - message: empty tag keys or values aren't supported
@@ -823,6 +858,7 @@ spec:
                         description: |-
                           Name is the security group name in EC2.
                           This value is the name field, which is different from the name tag.
+                        minLength: 1
                         type: string
                       tags:
                         additionalProperties:
@@ -831,6 +867,7 @@ spec:
                           Tags is a map of key/value tags used to select security groups.
                           Specifying '*' for a value selects all values for a given tag key.
                         maxProperties: 20
+                        minProperties: 1
                         type: object
                         x-kubernetes-validations:
                           - message: empty tag keys or values aren't supported
@@ -865,6 +902,7 @@ spec:
                           Tags is a map of key/value tags used to select subnets
                           Specifying '*' for a value selects all values for a given tag key.
                         maxProperties: 20
+                        minProperties: 1
                         type: object
                         x-kubernetes-validations:
                           - message: empty tag keys or values aren't supported
@@ -941,6 +979,23 @@ spec:
                       id:
                         description: ID of the AMI
                         type: string
+                      inPlaceUpgrade:
+                        description: |-
+                          InPlaceUpgrade reports whether nodes can move to this AMI by replacing their root volume in place.
+                          Set only when amiDriftAction is ReplaceRootVolume.
+                        properties:
+                          message:
+                            description: Message describes the failed check when Reason is Unknown or ChecksIncomplete.
+                            type: string
+                          reason:
+                            description: Reason names the check that failed when Supported is false.
+                            type: string
+                          supported:
+                            description: Supported is true when nodes can move to this AMI in place, subject to per-node checks.
+                            type: boolean
+                        required:
+                          - supported
+                        type: object
                       name:
                         description: Name of the AMI
                         type: string
@@ -1892,9 +1947,14 @@ spec:
                             pattern: ^((100|[0-9]{1,2})%|[0-9]+)$
                             type: string
                           reasons:
+                            default:
+                              - Empty
+                              - Drifted
+                              - Underutilized
                             description: |-
-                              reasons is a list of disruption methods that this budget applies to. If Reasons is not set, this budget applies to all methods.
-                              Otherwise, this will apply to each reason defined.
+                              reasons is a list of disruption methods that this budget applies to.
+                              If reasons is not set, it defaults to Empty, Drifted, and Underutilized, so the budget does not limit node repair.
+                              Add Unhealthy to have the budget limit node repair.
                               allowed reasons are Underutilized, Empty, Drifted, and Unhealthy.
                             items:
                               description: DisruptionReason defines valid reasons for disruption budgets.
@@ -2009,7 +2069,7 @@ spec:
                             - message: label "kubernetes.io/hostname" is restricted
                               rule: self.all(x, x != "kubernetes.io/hostname")
                             - message: label domain "karpenter.k8s.aws" is restricted
-                              rule: self.all(x, x in ["karpenter.k8s.aws/instance-tenancy", "karpenter.k8s.aws/capacity-reservation-type", "karpenter.k8s.aws/capacity-reservation-id", "karpenter.k8s.aws/capacity-reservation-interruptible", "karpenter.k8s.aws/capacity-reservation-interruptible", "karpenter.k8s.aws/ec2nodeclass", "karpenter.k8s.aws/instance-encryption-in-transit-supported", "karpenter.k8s.aws/instance-category", "karpenter.k8s.aws/instance-hypervisor", "karpenter.k8s.aws/instance-family", "karpenter.k8s.aws/instance-generation", "karpenter.k8s.aws/instance-local-nvme", "karpenter.k8s.aws/instance-size", "karpenter.k8s.aws/instance-cpu", "karpenter.k8s.aws/instance-cpu-manufacturer", "karpenter.k8s.aws/instance-cpu-sustained-clock-speed-mhz", "karpenter.k8s.aws/instance-memory", "karpenter.k8s.aws/instance-ebs-bandwidth", "karpenter.k8s.aws/instance-network-bandwidth", "karpenter.k8s.aws/instance-gpu-name", "karpenter.k8s.aws/instance-gpu-manufacturer", "karpenter.k8s.aws/instance-gpu-count", "karpenter.k8s.aws/instance-gpu-memory", "karpenter.k8s.aws/instance-accelerator-name", "karpenter.k8s.aws/instance-accelerator-manufacturer", "karpenter.k8s.aws/instance-accelerator-count", "karpenter.k8s.aws/instance-capability-flex", "karpenter.k8s.aws/placement-group-id", "karpenter.k8s.aws/placement-group-partition"] || !x.find("^([^/]+)").endsWith("karpenter.k8s.aws"))
+                              rule: self.all(x, x in ["karpenter.k8s.aws/instance-tenancy", "karpenter.k8s.aws/capacity-reservation-type", "karpenter.k8s.aws/capacity-reservation-id", "karpenter.k8s.aws/capacity-reservation-interruptible", "karpenter.k8s.aws/ec2nodeclass", "karpenter.k8s.aws/instance-encryption-in-transit-supported", "karpenter.k8s.aws/instance-category", "karpenter.k8s.aws/instance-hypervisor", "karpenter.k8s.aws/instance-family", "karpenter.k8s.aws/instance-generation", "karpenter.k8s.aws/instance-local-nvme", "karpenter.k8s.aws/instance-size", "karpenter.k8s.aws/instance-cpu", "karpenter.k8s.aws/instance-cpu-manufacturer", "karpenter.k8s.aws/instance-cpu-sustained-clock-speed-mhz", "karpenter.k8s.aws/instance-memory", "karpenter.k8s.aws/instance-ebs-bandwidth", "karpenter.k8s.aws/instance-network-bandwidth", "karpenter.k8s.aws/instance-gpu-name", "karpenter.k8s.aws/instance-gpu-manufacturer", "karpenter.k8s.aws/instance-gpu-count", "karpenter.k8s.aws/instance-gpu-memory", "karpenter.k8s.aws/instance-accelerator-name", "karpenter.k8s.aws/instance-accelerator-manufacturer", "karpenter.k8s.aws/instance-accelerator-count", "karpenter.k8s.aws/instance-capability-flex", "karpenter.k8s.aws/placement-group-id", "karpenter.k8s.aws/placement-group-partition"] || !x.find("^([^/]+)").endsWith("karpenter.k8s.aws"))
                       type: object
                     spec:
                       description: |-
@@ -2350,10 +2410,10 @@ metadata:
   name: karpenter
   namespace: kube-system
   labels:
-    helm.sh/chart: karpenter-1.15.5
+    helm.sh/chart: karpenter-1.16.0
     app.kubernetes.io/name: karpenter
     app.kubernetes.io/instance: karpenter
-    app.kubernetes.io/version: "1.15.5"
+    app.kubernetes.io/version: "1.16.0"
     app.kubernetes.io/managed-by: Helm
 spec:
   maxUnavailable: 1
@@ -2370,10 +2430,10 @@ metadata:
   name: karpenter
   namespace: kube-system
   labels:
-    helm.sh/chart: karpenter-1.15.5
+    helm.sh/chart: karpenter-1.16.0
     app.kubernetes.io/name: karpenter
     app.kubernetes.io/instance: karpenter
-    app.kubernetes.io/version: "1.15.5"
+    app.kubernetes.io/version: "1.16.0"
     app.kubernetes.io/managed-by: Helm
 automountServiceAccountToken: false
 ---
@@ -2384,10 +2444,10 @@ metadata:
   name: karpenter-admin
   labels:
     rbac.authorization.k8s.io/aggregate-to-admin: "true"
-    helm.sh/chart: karpenter-1.15.5
+    helm.sh/chart: karpenter-1.16.0
     app.kubernetes.io/name: karpenter
     app.kubernetes.io/instance: karpenter
-    app.kubernetes.io/version: "1.15.5"
+    app.kubernetes.io/version: "1.16.0"
     app.kubernetes.io/managed-by: Helm
 rules:
   - apiGroups: ["karpenter.sh"]
@@ -2404,10 +2464,10 @@ kind: ClusterRole
 metadata:
   name: karpenter-core
   labels:
-    helm.sh/chart: karpenter-1.15.5
+    helm.sh/chart: karpenter-1.16.0
     app.kubernetes.io/name: karpenter
     app.kubernetes.io/instance: karpenter
-    app.kubernetes.io/version: "1.15.5"
+    app.kubernetes.io/version: "1.16.0"
     app.kubernetes.io/managed-by: Helm
 rules:
   # Read
@@ -2432,6 +2492,15 @@ rules:
   - apiGroups: ["autoscaling.k8s.io"]
     resources: ["verticalpodautoscalers"]
     verbs: ["get", "list", "watch"]
+  # VPA predictions read the VPA CRD by name whenever a VPA list isn't returning VPAs, and after a list fails, to tell whether VPA was uninstalled.
+  # Granted unconditionally like the rule above: it reads a single named CRD.
+  - apiGroups: ["apiextensions.k8s.io"]
+    resources: ["customresourcedefinitions"]
+    resourceNames: ["verticalpodautoscalers.autoscaling.k8s.io"]
+    verbs: ["get"]
+  - apiGroups: ["batch"]
+    resources: ["jobs"]
+    verbs: ["get", "list", "watch"]
   - apiGroups: ["policy"]
     resources: ["poddisruptionbudgets"]
     verbs: ["get", "list", "watch"]
@@ -2443,7 +2512,7 @@ rules:
   # naming an apiGroup the cluster doesn't serve is inert, so this needs no chart conditional and
   # can't be forgotten when the feature is switched on.
   - apiGroups: ["resource.k8s.io"]
-    resources: ["deviceclasses", "resourceclaims", "resourceslices"]
+    resources: ["deviceclasses", "resourceclaims", "resourceclaimtemplates", "resourceslices"]
     verbs: ["get", "list", "watch"]
   # Write
   - apiGroups: ["karpenter.sh"]
@@ -2474,10 +2543,10 @@ kind: ClusterRole
 metadata:
   name: karpenter
   labels:
-    helm.sh/chart: karpenter-1.15.5
+    helm.sh/chart: karpenter-1.16.0
     app.kubernetes.io/name: karpenter
     app.kubernetes.io/instance: karpenter
-    app.kubernetes.io/version: "1.15.5"
+    app.kubernetes.io/version: "1.16.0"
     app.kubernetes.io/managed-by: Helm
 rules:
   # Read
@@ -2495,10 +2564,10 @@ kind: ClusterRoleBinding
 metadata:
   name: karpenter-core
   labels:
-    helm.sh/chart: karpenter-1.15.5
+    helm.sh/chart: karpenter-1.16.0
     app.kubernetes.io/name: karpenter
     app.kubernetes.io/instance: karpenter
-    app.kubernetes.io/version: "1.15.5"
+    app.kubernetes.io/version: "1.16.0"
     app.kubernetes.io/managed-by: Helm
 roleRef:
   apiGroup: rbac.authorization.k8s.io
@@ -2516,10 +2585,10 @@ kind: ClusterRoleBinding
 metadata:
   name: karpenter
   labels:
-    helm.sh/chart: karpenter-1.15.5
+    helm.sh/chart: karpenter-1.16.0
     app.kubernetes.io/name: karpenter
     app.kubernetes.io/instance: karpenter
-    app.kubernetes.io/version: "1.15.5"
+    app.kubernetes.io/version: "1.16.0"
     app.kubernetes.io/managed-by: Helm
 roleRef:
   apiGroup: rbac.authorization.k8s.io
@@ -2538,10 +2607,10 @@ metadata:
   name: karpenter
   namespace: kube-system
   labels:
-    helm.sh/chart: karpenter-1.15.5
+    helm.sh/chart: karpenter-1.16.0
     app.kubernetes.io/name: karpenter
     app.kubernetes.io/instance: karpenter
-    app.kubernetes.io/version: "1.15.5"
+    app.kubernetes.io/version: "1.16.0"
     app.kubernetes.io/managed-by: Helm
 rules:
   # Read
@@ -2568,10 +2637,10 @@ metadata:
   name: karpenter-dns
   namespace: kube-system
   labels:
-    helm.sh/chart: karpenter-1.15.5
+    helm.sh/chart: karpenter-1.16.0
     app.kubernetes.io/name: karpenter
     app.kubernetes.io/instance: karpenter
-    app.kubernetes.io/version: "1.15.5"
+    app.kubernetes.io/version: "1.16.0"
     app.kubernetes.io/managed-by: Helm
 rules:
   # Read
@@ -2588,10 +2657,10 @@ metadata:
   name: karpenter
   namespace: kube-system
   labels:
-    helm.sh/chart: karpenter-1.15.5
+    helm.sh/chart: karpenter-1.16.0
     app.kubernetes.io/name: karpenter
     app.kubernetes.io/instance: karpenter
-    app.kubernetes.io/version: "1.15.5"
+    app.kubernetes.io/version: "1.16.0"
     app.kubernetes.io/managed-by: Helm
 roleRef:
   apiGroup: rbac.authorization.k8s.io
@@ -2610,10 +2679,10 @@ metadata:
   name: karpenter-dns
   namespace: kube-system
   labels:
-    helm.sh/chart: karpenter-1.15.5
+    helm.sh/chart: karpenter-1.16.0
     app.kubernetes.io/name: karpenter
     app.kubernetes.io/instance: karpenter
-    app.kubernetes.io/version: "1.15.5"
+    app.kubernetes.io/version: "1.16.0"
     app.kubernetes.io/managed-by: Helm
 roleRef:
   apiGroup: rbac.authorization.k8s.io
@@ -2631,10 +2700,10 @@ metadata:
   name: karpenter
   namespace: kube-system
   labels:
-    helm.sh/chart: karpenter-1.15.5
+    helm.sh/chart: karpenter-1.16.0
     app.kubernetes.io/name: karpenter
     app.kubernetes.io/instance: karpenter
-    app.kubernetes.io/version: "1.15.5"
+    app.kubernetes.io/version: "1.16.0"
     app.kubernetes.io/managed-by: Helm
 spec:
   type: ClusterIP
@@ -2655,10 +2724,10 @@ metadata:
   name: karpenter
   namespace: kube-system
   labels:
-    helm.sh/chart: karpenter-1.15.5
+    helm.sh/chart: karpenter-1.16.0
     app.kubernetes.io/name: karpenter
     app.kubernetes.io/instance: karpenter
-    app.kubernetes.io/version: "1.15.5"
+    app.kubernetes.io/version: "1.16.0"
     app.kubernetes.io/managed-by: Helm
 spec:
   replicas: 2
@@ -2675,7 +2744,6 @@ spec:
       labels:
         app.kubernetes.io/name: karpenter
         app.kubernetes.io/instance: karpenter
-      annotations:
     spec:
       automountServiceAccountToken: true
       serviceAccountName: karpenter
@@ -2698,7 +2766,7 @@ spec:
             capabilities:
               drop:
                 - ALL
-          image: public.ecr.aws/karpenter/controller:1.15.5@sha256:f8c377b7751124bc1cbddf715d20d3b944e9b79f7bec67be677891e6b2ac1faa
+          image: public.ecr.aws/karpenter/controller:1.16.0@sha256:d1f8b8dcfaa32613bebf380f3d8138dc26d7c515ddf98054518e655bf89fce06
           imagePullPolicy: IfNotPresent
           env:
             - name: KUBERNETES_MIN_VERSION
@@ -2732,9 +2800,9 @@ spec:
                   divisor: "0"
                   resource: limits.memory
             - name: FEATURE_GATES
-              value: "ReservedCapacity=true,SpotToSpotConsolidation=false,NodeRepair=false,NodeOverlay=false,StaticCapacity=false,CapacityBuffer=false,TerminateFirstDrift=false,TerminateFirstRepair=false,PodDeletionCostManagement=false"
+              value: "ReservedCapacity=true,SpotToSpotConsolidation=false,NodeRepair=false,NodeOverlay=false,StaticCapacity=false,CapacityBuffer=false,TerminateFirstDrift=false,TerminateFirstRepair=false,PodDeletionCostManagement=false,PredictionEnabled=false,NodePoolDriftBackoff=false,InPlaceDrift=false,PodOverheadDoubleCounting=false"
             - name: AWS_FEATURE_GATES
-              value: "NodeClassCEL=false,DRANVIDIAGPU=false,DRAEFA=false,RebootForRepair=false"
+              value: "NodeClassCEL=false,DRANVIDIAGPU=false,DRAEFA=false,RebootForRepair=false,ReservedCapacityMigration=false,ReplaceRootVolume=false"
             - name: BATCH_MAX_DURATION
               value: "10s"
             - name: BATCH_IDLE_DURATION
