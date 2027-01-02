@@ -10,6 +10,18 @@
 # release exists yet; the chart pins both images to its appVersion, so
 # the fix arrives with the chart bump.
 vulnerabilities:
+  - id: CVE-2026-107493
+    statement: 'Fixed in libssl3t64 3.5.10-1~deb13u1; the locked image ships 3.5.7-1~deb13u3. Found in ghcr.io/cloudnative-pg/plugin-barman-cloud-sidecar@sha256:c669259e20ed1e11fad821f735c396c19d929985aa05b9544b13ecc8b5a386d0: /usr/share/doc/libssl3t64/copyright, /var/lib/dpkg/status.d/libssl3t64, /var/lib/dpkg/status.d/libssl3t64.md5sums. Derived from the image scan at bump time; accepted in PR review.'
+    expired_at: "2027-04-02"
+  - id: CVE-2026-107494
+    statement: 'Fixed in libssl3t64 3.5.10-1~deb13u1; the locked image ships 3.5.7-1~deb13u3. Found in ghcr.io/cloudnative-pg/plugin-barman-cloud-sidecar@sha256:c669259e20ed1e11fad821f735c396c19d929985aa05b9544b13ecc8b5a386d0: /usr/share/doc/libssl3t64/copyright, /var/lib/dpkg/status.d/libssl3t64, /var/lib/dpkg/status.d/libssl3t64.md5sums. Derived from the image scan at bump time; accepted in PR review.'
+    expired_at: "2027-04-02"
+  - id: CVE-2026-107496
+    statement: 'Fixed in libssl3t64 3.5.10-1~deb13u1; the locked image ships 3.5.7-1~deb13u3. Found in ghcr.io/cloudnative-pg/plugin-barman-cloud-sidecar@sha256:c669259e20ed1e11fad821f735c396c19d929985aa05b9544b13ecc8b5a386d0: /usr/share/doc/libssl3t64/copyright, /var/lib/dpkg/status.d/libssl3t64, /var/lib/dpkg/status.d/libssl3t64.md5sums. Derived from the image scan at bump time; accepted in PR review.'
+    expired_at: "2027-04-02"
+  - id: CVE-2026-111423
+    statement: 'Fixed in libgssapi-krb5-2/libk5crypto3/libkrb5-3/libkrb5support0 1.21.3-5+deb13u2; the locked image ships 1.21.3-5+deb13u1. Found in ghcr.io/cloudnative-pg/plugin-barman-cloud-sidecar@sha256:c669259e20ed1e11fad821f735c396c19d929985aa05b9544b13ecc8b5a386d0: /usr/share/doc/libgssapi-krb5-2/copyright, /usr/share/doc/libk5crypto3/copyright, /usr/share/doc/libkrb5-3/copyright, /usr/share/doc/libkrb5support0/copyright, /var/lib/dpkg/status.d/libgssapi-krb5-2, /var/lib/dpkg/status.d/libgssapi-krb5-2.md5sums, /var/lib/dpkg/status.d/libk5crypto3, /var/lib/dpkg/status.d/libk5crypto3.md5sums, /var/lib/dpkg/status.d/libkrb5-3, /var/lib/dpkg/status.d/libkrb5-3.md5sums, /var/lib/dpkg/status.d/libkrb5support0, /var/lib/dpkg/status.d/libkrb5support0.md5sums. Derived from the image scan at bump time; accepted in PR review.'
+    expired_at: "2027-04-02"
   - id: CVE-2026-112314
     statement: 'Fixed in libgssapi-krb5-2/libk5crypto3/libkrb5-3/libkrb5support0 1.21.3-5+deb13u2; the locked image ships 1.21.3-5+deb13u1. Found in ghcr.io/cloudnative-pg/plugin-barman-cloud-sidecar@sha256:c669259e20ed1e11fad821f735c396c19d929985aa05b9544b13ecc8b5a386d0: /usr/share/doc/libgssapi-krb5-2/copyright, /usr/share/doc/libk5crypto3/copyright, /usr/share/doc/libkrb5-3/copyright, /usr/share/doc/libkrb5support0/copyright, /var/lib/dpkg/status.d/libgssapi-krb5-2, /var/lib/dpkg/status.d/libgssapi-krb5-2.md5sums, /var/lib/dpkg/status.d/libk5crypto3, /var/lib/dpkg/status.d/libk5crypto3.md5sums, /var/lib/dpkg/status.d/libkrb5-3, /var/lib/dpkg/status.d/libkrb5-3.md5sums, /var/lib/dpkg/status.d/libkrb5support0, /var/lib/dpkg/status.d/libkrb5support0.md5sums. Derived from the image scan at bump time; accepted in PR review.'
     expired_at: "2027-02-27"
@@ -28,12 +40,39 @@ vulnerabilities:
   - id: CVE-2026-119079
     statement: 'Fixed in libgssapi-krb5-2/libk5crypto3/libkrb5-3/libkrb5support0 1.21.3-5+deb13u2; the locked image ships 1.21.3-5+deb13u1. Found in ghcr.io/cloudnative-pg/plugin-barman-cloud-sidecar@sha256:c669259e20ed1e11fad821f735c396c19d929985aa05b9544b13ecc8b5a386d0: /usr/share/doc/libgssapi-krb5-2/copyright, /usr/share/doc/libk5crypto3/copyright, /usr/share/doc/libkrb5-3/copyright, /usr/share/doc/libkrb5support0/copyright, /var/lib/dpkg/status.d/libgssapi-krb5-2, /var/lib/dpkg/status.d/libgssapi-krb5-2.md5sums, /var/lib/dpkg/status.d/libk5crypto3, /var/lib/dpkg/status.d/libk5crypto3.md5sums, /var/lib/dpkg/status.d/libkrb5-3, /var/lib/dpkg/status.d/libkrb5-3.md5sums, /var/lib/dpkg/status.d/libkrb5support0, /var/lib/dpkg/status.d/libkrb5support0.md5sums. Derived from the image scan at bump time; accepted in PR review.'
     expired_at: "2027-02-27"
+  - id: CVE-2026-121482
+    statement: 'Fixed in libssl3t64 3.5.10-1~deb13u1; the locked image ships 3.5.7-1~deb13u3. Found in ghcr.io/cloudnative-pg/plugin-barman-cloud-sidecar@sha256:c669259e20ed1e11fad821f735c396c19d929985aa05b9544b13ecc8b5a386d0: /usr/share/doc/libssl3t64/copyright, /var/lib/dpkg/status.d/libssl3t64, /var/lib/dpkg/status.d/libssl3t64.md5sums. Derived from the image scan at bump time; accepted in PR review.'
+    expired_at: "2027-04-02"
+  - id: CVE-2026-124709
+    statement: 'Fixed in libssl3t64 3.5.10-1~deb13u1; the locked image ships 3.5.7-1~deb13u3. Found in ghcr.io/cloudnative-pg/plugin-barman-cloud-sidecar@sha256:c669259e20ed1e11fad821f735c396c19d929985aa05b9544b13ecc8b5a386d0: /usr/share/doc/libssl3t64/copyright, /var/lib/dpkg/status.d/libssl3t64, /var/lib/dpkg/status.d/libssl3t64.md5sums. Derived from the image scan at bump time; accepted in PR review.'
+    expired_at: "2027-04-02"
+  - id: CVE-2026-136270
+    statement: 'Fixed in glibc/glibc-common/glibc-minimal-langpack/libc-bin/libc6 2.41-12+deb13u6; the locked image ships 2.34-284.el9_8.4/2.41-12+deb13u4. Found in ghcr.io/cloudnative-pg/plugin-barman-cloud-sidecar@sha256:c669259e20ed1e11fad821f735c396c19d929985aa05b9544b13ecc8b5a386d0: /usr/share/doc/libc-bin/copyright, /usr/share/doc/libc6/copyright, /var/lib/dpkg/status.d/libc-bin, /var/lib/dpkg/status.d/libc-bin.md5sums, /var/lib/dpkg/status.d/libc6, /var/lib/dpkg/status.d/libc6.md5sums; ghcr.io/cloudnative-pg/plugin-barman-cloud@sha256:6404a416718bd7aad943c67a25a7bb20d0558b43edfeab0bf167f013ca435882: /var/lib/rpm/rpmdb.sqlite. Derived from the image scan at bump time; accepted in PR review.'
+    expired_at: "2027-04-02"
+  - id: CVE-2026-146838
+    statement: 'Fixed in glibc/glibc-common/glibc-minimal-langpack 0:2.34-290.el9_9.3; the locked image ships 2.34-284.el9_8.4. Found in ghcr.io/cloudnative-pg/plugin-barman-cloud@sha256:6404a416718bd7aad943c67a25a7bb20d0558b43edfeab0bf167f013ca435882: /var/lib/rpm/rpmdb.sqlite. Derived from the image scan at bump time; accepted in PR review.'
+    expired_at: "2027-04-02"
   - id: CVE-2026-19499
     statement: 'Fixed in libc-bin/libc6 2.41-12+deb13u5; the locked image ships 2.41-12+deb13u4. Found in ghcr.io/cloudnative-pg/plugin-barman-cloud-sidecar@sha256:c669259e20ed1e11fad821f735c396c19d929985aa05b9544b13ecc8b5a386d0: /usr/share/doc/libc-bin/copyright, /usr/share/doc/libc6/copyright, /var/lib/dpkg/status.d/libc-bin, /var/lib/dpkg/status.d/libc-bin.md5sums, /var/lib/dpkg/status.d/libc6, /var/lib/dpkg/status.d/libc6.md5sums. Derived from the image scan at bump time; accepted in PR review.'
     expired_at: "2027-02-27"
   - id: CVE-2026-5435
     statement: 'Fixed in libc-bin/libc6 2.41-12+deb13u5; the locked image ships 2.41-12+deb13u4. Found in ghcr.io/cloudnative-pg/plugin-barman-cloud-sidecar@sha256:c669259e20ed1e11fad821f735c396c19d929985aa05b9544b13ecc8b5a386d0: /usr/share/doc/libc-bin/copyright, /usr/share/doc/libc6/copyright, /var/lib/dpkg/status.d/libc-bin, /var/lib/dpkg/status.d/libc-bin.md5sums, /var/lib/dpkg/status.d/libc6, /var/lib/dpkg/status.d/libc6.md5sums. Derived from the image scan at bump time; accepted in PR review.'
     expired_at: "2027-02-27"
+  - id: CVE-2026-84243
+    statement: 'Fixed in libc-bin/libc6 2.41-12+deb13u6; the locked image ships 2.41-12+deb13u4. Found in ghcr.io/cloudnative-pg/plugin-barman-cloud-sidecar@sha256:c669259e20ed1e11fad821f735c396c19d929985aa05b9544b13ecc8b5a386d0: /usr/share/doc/libc-bin/copyright, /usr/share/doc/libc6/copyright, /var/lib/dpkg/status.d/libc-bin, /var/lib/dpkg/status.d/libc-bin.md5sums, /var/lib/dpkg/status.d/libc6, /var/lib/dpkg/status.d/libc6.md5sums. Derived from the image scan at bump time; accepted in PR review.'
+    expired_at: "2027-04-02"
+  - id: CVE-2026-84786
+    statement: 'Fixed in libssl3t64 3.5.10-1~deb13u1; the locked image ships 3.5.7-1~deb13u3. Found in ghcr.io/cloudnative-pg/plugin-barman-cloud-sidecar@sha256:c669259e20ed1e11fad821f735c396c19d929985aa05b9544b13ecc8b5a386d0: /usr/share/doc/libssl3t64/copyright, /var/lib/dpkg/status.d/libssl3t64, /var/lib/dpkg/status.d/libssl3t64.md5sums. Derived from the image scan at bump time; accepted in PR review.'
+    expired_at: "2027-04-02"
+  - id: CVE-2026-88823
+    statement: 'Fixed in libssl3t64 3.5.10-1~deb13u1; the locked image ships 3.5.7-1~deb13u3. Found in ghcr.io/cloudnative-pg/plugin-barman-cloud-sidecar@sha256:c669259e20ed1e11fad821f735c396c19d929985aa05b9544b13ecc8b5a386d0: /usr/share/doc/libssl3t64/copyright, /var/lib/dpkg/status.d/libssl3t64, /var/lib/dpkg/status.d/libssl3t64.md5sums. Derived from the image scan at bump time; accepted in PR review.'
+    expired_at: "2027-04-02"
+  - id: CVE-2026-95691
+    statement: 'Fixed in libssl3t64 3.5.10-1~deb13u1; the locked image ships 3.5.7-1~deb13u3. Found in ghcr.io/cloudnative-pg/plugin-barman-cloud-sidecar@sha256:c669259e20ed1e11fad821f735c396c19d929985aa05b9544b13ecc8b5a386d0: /usr/share/doc/libssl3t64/copyright, /var/lib/dpkg/status.d/libssl3t64, /var/lib/dpkg/status.d/libssl3t64.md5sums. Derived from the image scan at bump time; accepted in PR review.'
+    expired_at: "2027-04-02"
+  - id: CVE-2026-95692
+    statement: 'Fixed in libssl3t64 3.5.10-1~deb13u1; the locked image ships 3.5.7-1~deb13u3. Found in ghcr.io/cloudnative-pg/plugin-barman-cloud-sidecar@sha256:c669259e20ed1e11fad821f735c396c19d929985aa05b9544b13ecc8b5a386d0: /usr/share/doc/libssl3t64/copyright, /var/lib/dpkg/status.d/libssl3t64, /var/lib/dpkg/status.d/libssl3t64.md5sums. Derived from the image scan at bump time; accepted in PR review.'
+    expired_at: "2027-04-02"
   - id: GO-2026-6603
     statement: 'Fixed in stdlib 1.26.9; the locked image ships go1.26.6. Found in ghcr.io/cloudnative-pg/plugin-barman-cloud-sidecar@sha256:c669259e20ed1e11fad821f735c396c19d929985aa05b9544b13ecc8b5a386d0: /manager; ghcr.io/cloudnative-pg/plugin-barman-cloud@sha256:6404a416718bd7aad943c67a25a7bb20d0558b43edfeab0bf167f013ca435882: /manager. Derived from the image scan at bump time; accepted in PR review.'
     expired_at: "2027-02-27"
@@ -61,3 +100,12 @@ vulnerabilities:
   - id: GO-2026-6617
     statement: 'Fixed in stdlib 1.26.9; the locked image ships go1.26.6. Found in ghcr.io/cloudnative-pg/plugin-barman-cloud-sidecar@sha256:c669259e20ed1e11fad821f735c396c19d929985aa05b9544b13ecc8b5a386d0: /manager; ghcr.io/cloudnative-pg/plugin-barman-cloud@sha256:6404a416718bd7aad943c67a25a7bb20d0558b43edfeab0bf167f013ca435882: /manager. Derived from the image scan at bump time; accepted in PR review.'
     expired_at: "2027-02-27"
+  - id: GO-2026-7037
+    statement: 'Fixed in stdlib 1.26.12; the locked image ships go1.26.6. Found in ghcr.io/cloudnative-pg/plugin-barman-cloud-sidecar@sha256:c669259e20ed1e11fad821f735c396c19d929985aa05b9544b13ecc8b5a386d0: /manager; ghcr.io/cloudnative-pg/plugin-barman-cloud@sha256:6404a416718bd7aad943c67a25a7bb20d0558b43edfeab0bf167f013ca435882: /manager. Derived from the image scan at bump time; accepted in PR review.'
+    expired_at: "2027-04-02"
+  - id: GO-2026-7051
+    statement: 'Fixed in golang.org/x/net/stdlib 1.26.12; the locked image ships go1.26.6/v0.60.0. Found in ghcr.io/cloudnative-pg/plugin-barman-cloud-sidecar@sha256:c669259e20ed1e11fad821f735c396c19d929985aa05b9544b13ecc8b5a386d0: /manager; ghcr.io/cloudnative-pg/plugin-barman-cloud@sha256:6404a416718bd7aad943c67a25a7bb20d0558b43edfeab0bf167f013ca435882: /manager. Derived from the image scan at bump time; accepted in PR review.'
+    expired_at: "2027-04-02"
+  - id: GO-2026-7052
+    statement: 'Fixed in stdlib 1.26.12; the locked image ships go1.26.6. Found in ghcr.io/cloudnative-pg/plugin-barman-cloud-sidecar@sha256:c669259e20ed1e11fad821f735c396c19d929985aa05b9544b13ecc8b5a386d0: /manager; ghcr.io/cloudnative-pg/plugin-barman-cloud@sha256:6404a416718bd7aad943c67a25a7bb20d0558b43edfeab0bf167f013ca435882: /manager. Derived from the image scan at bump time; accepted in PR review.'
+    expired_at: "2027-04-02"
