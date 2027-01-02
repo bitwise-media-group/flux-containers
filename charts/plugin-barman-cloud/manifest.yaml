@@ -5,14 +5,13 @@ kind: Chart
 name: plugin-barman-cloud
 chart:
   # The OCI chart is keyless-signed by the cloudnative-pg/charts release
-  # workflow, like the operator's. The constraint stays in the 0.9 minor:
-  # each plugin minor requires a floor operator version, so flux-manifests'
-  # CLOUDNATIVE_PG_BARMAN_CLOUD_SEMVER (components/cloudnative-pg) bounds it
-  # the same way — raise both together as a reviewed platform release.
+  # workflow, like the operator's. Each plugin minor can raise the operator
+  # version it requires: check that against the cloudnative-pg entry when
+  # reviewing a bump.
   repo: oci://ghcr.io/cloudnative-pg/charts
   name: plugin-barman-cloud
   version: "0.9.0"
-  versionConstraint: ">=0.9.0 <0.10.0"
+  versionConstraint: ">=0.9.0 <1.0.0"
   verifyUpstream:
     provider: cosign-keyless
     certificateIdentityRegexp: "^https://github\\.com/cloudnative-pg/charts/"

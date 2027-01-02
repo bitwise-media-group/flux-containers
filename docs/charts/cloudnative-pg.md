@@ -16,8 +16,7 @@ which also installs the [plugin-barman-cloud](plugin-barman-cloud.md) chart for 
 ## How it's mirrored
 
 - **The operator image moves with the chart.** The chart pins the operator image to its `appVersion`, so there are no
-  track rules. The constraint stays in the chart's minor, because each minor ships a new operator minor and its CRDs;
-  flux-manifests bounds the chart the same way.
+  track rules. Each chart minor ships a new operator minor and its CRDs, so review a minor bump as an operator upgrade.
 - **The PostgreSQL images are extras.** The operator launches each `Cluster`'s instance pods from the platform's
   `ClusterImageCatalog`, so `helm template` never sees those images. They are listed in `images.extra`, one
   `standard-trixie` image per supported major (15 to 18), copied from upstream's catalog at one build. Their tags are

@@ -17,8 +17,9 @@ beside the operator in `cnpg-system`.
 
 - **Two images, both with the chart.** The chart pins the plugin image and the sidecar the plugin injects into each
   instance pod to its `appVersion`, so there are no track rules. The sidecar is named only in the plugin's ConfigMap,
-  which `helm template` can't read as an image, so it is listed in `images.extra`. The constraint stays in the chart's
-  minor, because each plugin minor requires a floor operator version; flux-manifests bounds the chart the same way.
+  which `helm template` can't read as an image, so it is listed in `images.extra`. Each plugin minor can raise the
+  operator version it requires, so check that against the [cloudnative-pg](cloudnative-pg.md) entry when reviewing a
+  bump.
 - **Signed chart, unsigned images.** The OCI chart is keyless-signed by the cloudnative-pg/charts release workflow. Both
   images are published unsigned on ghcr.io, with no cosign signature, bundle or attestation, which is a documented gap.
 - **Discovery is the chart's defaults.** The CRDs come from the chart's templates, as the component deploys them.
