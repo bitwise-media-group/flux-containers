@@ -1,10 +1,10 @@
 chart:
   name: renovate
-  version: 46.456.1
-  upstreamTgzSha256: c6b64b178acd4bfa5f3c342e18f0d01fe8ef82cf52c6e60c47eb1df43a04d1ec
+  version: 47.55.2
+  upstreamTgzSha256: 2b956e627ec1121d294c6e588ca8bb59a9cd5c89b697abbb960335239b4216d5
 images:
-  - source: ghcr.io/renovatebot/renovate:44.264.1
-    digest: sha256:35777dd4aa87beee05ba64c7728a2c5e3c70687fdb654909710bac93c697efd1
+  - source: ghcr.io/renovatebot/renovate:45.61.2
+    digest: sha256:84115b8d7dd960d39105d958f1f765e0cd55fb9fd235a37f683e1021ea89075f
     targets:
-      google: us-central1-docker.pkg.dev/o-foundation-7e43/platform/images/ghcr.io/renovatebot/renovate:44.264.1
+      google: us-central1-docker.pkg.dev/o-foundation-7e43/platform/images/ghcr.io/renovatebot/renovate:45.61.2
     platforms: ["linux/amd64", "linux/arm64"]
