@@ -49,6 +49,7 @@ nav = [
     { "cloudnative-pg" = "charts/cloudnative-pg.md" },
     { "dex" = "charts/dex.md" },
     { "external-dns" = "charts/external-dns.md" },
+    { "flagger" = "charts/flagger.md" },
     { "flux-operator" = "charts/flux-operator.md" },
     { "flux-instance" = "charts/flux-instance.md" },
     { "gha-runner-scale-set-controller" = "charts/gha-runner-scale-set-controller.md" },

@@ -16,6 +16,7 @@ findings** counts the entries in `security/allowlist.yaml`. Each entry is an acc
 | Role                    | Charts                                                                                                                                   |
 | ----------------------- | ---------------------------------------------------------------------------------------------------------------------------------------- |
 | GitOps                  | [flux-operator](flux-operator.md) + [flux-instance](flux-instance.md) (lockstep `flux`)                                                  |
+| Progressive delivery    | [flagger](flagger.md)                                                                                                                    |
 | Networking & ingress    | [cilium](cilium.md), [aws-load-balancer-controller](aws-load-balancer-controller.md), [external-dns](external-dns.md)                    |
 | Certificates & identity | [cert-manager](cert-manager.md), [dex](dex.md), [oauth2-proxy](oauth2-proxy.md)                                                          |
 | Policy & secrets        | [kyverno](kyverno.md), [secrets-store-sync-controller](secrets-store-sync-controller.md)                                                 |

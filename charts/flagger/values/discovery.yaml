@@ -1,0 +1,15 @@
+# Copyright 2026 BitWise Media Group Ltd
+# SPDX-License-Identifier: MIT
+#
+# Values used to render the chart for review and image discovery.
+# Keep this the closest thing to how the platform actually deploys it.
+
+# Canary traffic is shifted through Gateway API HTTPRoutes.
+meshProvider: gatewayapi:v1
+
+# Canary analysis queries the Prometheus that kube-prometheus-stack runs in
+# the monitoring namespace, so the chart's bundled one stays off and its
+# docker.io/prom/prometheus image never reaches the mirror.
+metricsServer: http://kube-prometheus-stack-prometheus.monitoring:9090
+prometheus:
+  install: false

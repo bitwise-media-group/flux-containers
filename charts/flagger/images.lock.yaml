@@ -1,0 +1,10 @@
+chart:
+  name: flagger
+  version: 1.45.0
+  upstreamTgzSha256: af77c50e6476ddadc19e7225c1f6e212176056ed58679ecefd7c6a1e5c932871
+images:
+  - source: ghcr.io/fluxcd/flagger:1.45.0
+    digest: sha256:15b372d35012f9ae450f9030bc82217369c0aee082ed5a5225830010cf972b2b
+    targets:
+      google: us-central1-docker.pkg.dev/o-foundation-7e43/platform/images/ghcr.io/fluxcd/flagger:1.45.0
+    platforms: ["linux/amd64", "linux/arm", "linux/arm64"]
