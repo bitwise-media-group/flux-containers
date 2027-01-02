@@ -61,6 +61,6 @@ byte-identically. If it re-picked, a tag ageing past the cooldown during review 
 had touched. See [Determinism](intent-and-facts.md#determinism).
 
 Renovate bumps tracked images even when no chart version has moved. Those PRs share the entry's `renovate/<entry>`
-branch with any chart bump, and a lone image bump reads `feat(<entry>): update <image> image to <tag>`. Renovate applies
-the rule's `versionConstraint` only as far as "no majors". `patchy mirror upgrade --pinned` enforces the full range, so
-a pin outside it fails the PR.
+branch with any chart bump, and a lone image bump reads `feat(<entry>): update <image> image to <tag>`. A new major gets
+its own PR, which also widens the rule's `versionConstraint` if it sets one. Within a major, Renovate doesn't read the
+range as a limit: `patchy mirror upgrade --pinned` enforces it, so a pin outside it fails the PR.

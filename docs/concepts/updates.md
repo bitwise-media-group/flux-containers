@@ -3,9 +3,9 @@
 ## How a version is picked
 
 `patchy mirror upgrade` takes the newest upstream release that satisfies the entry's `chart.versionConstraint`. The
-constraint is usually "stay in the current major" (`>=1.18.0 <2.0.0`). Moving to a new major is a deliberate manifest
-edit, never something [Renovate](#renovate) does on its own. `make mirror-upgrade` makes no change when the pin is
-already the newest satisfying release.
+constraint is usually "stay in the current major" (`>=1.18.0 <2.0.0`), so `make mirror-upgrade` never moves to a new
+major. [Renovate](#renovate) proposes one in its own PR, with the constraint widened to match. `make mirror-upgrade`
+makes no change when the pin is already the newest satisfying release.
 
 ```sh
 make mirror-check                  # the plan, as a table; nothing is written
@@ -39,6 +39,7 @@ straight from the patchy entry schema:
 | Pin                                        | Where                                         | Renovate datasource                                     |
 | ------------------------------------------ | --------------------------------------------- | ------------------------------------------------------- |
 | `chart.version`                            | `charts/<entry>/manifest.yaml`                | `docker` for `oci://` repos, `helm` for classic indexes |
+| `chart.versionConstraint`                  | `charts/<entry>/manifest.yaml`                | the same as `chart.version`                             |
 | a [tracked image](tracked-images.md)'s tag | the rule's `valuesPath`, marked `# renovate:` | `docker`                                                |
 
 After every bump, a post-upgrade task runs `patchy mirror upgrade --pinned <entry>`. It picks nothing itself: it checks
@@ -50,8 +51,10 @@ instead of committing anything.
   regenerate the same lock, rendered manifests and allowlist.
 - **One PR per lockstep group**, on `renovate/<group>`. The group comes from `chart.lockstep`, so a new member needs no
   Renovate change.
-- **Majors are disabled.** Every constraint today is "stay in the current major", and `--pinned` would reject the pin
-  anyway.
+- **Majors get their own PR**, on `renovate/major-<entry>` or `renovate/major-<group>`. It moves the pin and widens the
+  `versionConstraint` to admit the new major: `>=3.5.0 <4.0.0` becomes `>=3.5.0 <5.0.0`. Review it for breaking changes,
+  including any values the chart newly requires in `values/discovery.yaml`. A tracked image's own `versionConstraint` is
+  widened the same way.
 - **Commits** read `feat(<entry>): update <entry> chart to <version>`, or `feat(<group>): update <group> charts` for a
   group. They keep the release-please semantics the mirror has always used.
 - **Nothing automerges.** The allowlist is regenerated, so a human approves every PR. The `auto-merge` label then lets

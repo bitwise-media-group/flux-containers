@@ -23,10 +23,13 @@
   // lifecycle (branches, rebases, verified commits, the dashboard); patchy rebuilds
   // everything derived from the moved pin in a post-upgrade task
   // (`patchy mirror upgrade --pinned <entry>`), refusing any pin outside its
-  // versionConstraint or a lockstep group caught half-bumped. Both pins come straight
-  // from the patchy entry schema (mirror.patchy.bitwisemedia.uk/v1alpha1):
-  //   chart.version            — in charts/<entry>/manifest.yaml
+  // versionConstraint or a lockstep group caught half-bumped. The pins, and the ranges
+  // that bound them, come straight from the patchy entry schema
+  // (mirror.patchy.bitwisemedia.uk/v1alpha1):
+  //   chart.version             — in charts/<entry>/manifest.yaml
+  //   chart.versionConstraint   — same file; moves only when a major falls outside it
   //   images.track[].valuesPath — in the entry's discovery values file
+  //   images.track[].versionConstraint — where a rule sets one; as chart.versionConstraint
   // ---------------------------------------------------------------------------------
   customManagers: [
     // chart.version in every Chart entry manifest. OCI chart repos resolve through the
@@ -34,12 +37,22 @@
     // classic repos through the helm index. helm versioning tolerates cert-manager's v
     // prefix. depType carries the entry's chart.lockstep group, so the grouping rule
     // below reads membership from the manifests instead of duplicating it here.
+    //
+    // The second and third queries read the upper bound of each versionConstraint (the
+    // chart's, then any tracked image's) as a dependency of its own, on the same package.
+    // A bound already admitting the newest release yields no update; a new major falls
+    // outside it, so Renovate raises it ("<4.0.0" becomes "<5.0.0") on the same major
+    // branch that moves the pin, and `--pinned` accepts the pair. Only the bound is
+    // extracted, not the whole range: custom managers ignore rangeStrategy, and the
+    // default handling rewrites ">=3.5.0 <4.0.0" to "<5.0.0", dropping the floor.
     {
       customType: "jsonata",
       fileFormat: "yaml",
       managerFilePatterns: ["charts/*/manifest.yaml"],
       matchStrings: [
         '$[kind = "Chart"].($oci := $substring(chart.repo, 0, 6) = "oci://"; {"depName": name, "depType": chart.lockstep ? "lockstep-" & chart.lockstep : "chart", "currentValue": chart.version, "datasource": $oci ? "docker" : "helm", "packageName": $oci ? $substringAfter(chart.repo, "oci://") & "/" & chart.name : chart.name, "registryUrl": $oci ? undefined : chart.repo})',
+        '$[kind = "Chart" and $contains(chart.versionConstraint, "<")].($oci := $substring(chart.repo, 0, 6) = "oci://"; {"depName": name, "depType": chart.lockstep ? "lockstep-" & chart.lockstep : "chart", "currentValue": "<" & $substringAfter(chart.versionConstraint, "<"), "datasource": $oci ? "docker" : "helm", "packageName": $oci ? $substringAfter(chart.repo, "oci://") & "/" & chart.name : chart.name, "registryUrl": $oci ? undefined : chart.repo})',
+        '$[kind = "Chart"].images.track[$contains(versionConstraint, "<")].{"depName": image, "depType": "tracked-image", "currentValue": "<" & $substringAfter(versionConstraint, "<"), "datasource": "docker"}',
       ],
       versioningTemplate: "helm",
     },
@@ -106,15 +119,16 @@
         executionMode: "update",
       },
     },
-    // Majors: every chart and track versionConstraint today is "stay in the current
-    // major", and `--pinned` rejects any pin outside it regardless — this only keeps
-    // doomed PRs from opening. Moving a major is a deliberate manifest edit
-    // (versionConstraint + `make mirror-upgrade ENTRY=<name>`).
+    // Majors: offered on their own renovate/major-<entry> branch with the
+    // versionConstraint widened to admit the new major (see customManagers). A major may
+    // break the platform, so it must never merge unattended: automerge is false for every
+    // chart-mirror update above, and is repeated here so that relaxing that rule can't
+    // reach majors.
     {
       matchManagers: ["custom.jsonata", "custom.regex"],
       matchFileNames: ["charts/**"],
       matchUpdateTypes: ["major"],
-      enabled: false,
+      automerge: false,
     },
     {
       matchManagers: ["custom.jsonata"],
@@ -122,7 +136,7 @@
       commitMessageTopic: "{{depName}} chart",
     },
     {
-      matchManagers: ["custom.regex"],
+      matchManagers: ["custom.jsonata", "custom.regex"],
       matchDepTypes: ["tracked-image"],
       commitMessageTopic: "{{depName}} image",
     },

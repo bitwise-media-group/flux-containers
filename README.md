@@ -120,7 +120,7 @@ scanner change.
 - **renovate.yaml** (hourly): the org's Renovate bot finds new chart versions (`chart.version` in each manifest) and
   tracked-image tags (the `# renovate:`-annotated pins in the discovery values), then runs
   `patchy mirror upgrade --pinned <entry>` as a post-upgrade task to regenerate everything derived. One PR per entry,
-  one per lockstep group; majors are disabled, and nothing automerges (see `.github/renovate.json5`).
+  one per lockstep group; majors get their own PR, and nothing automerges (see `.github/renovate.json5`).
 - **rescan.yaml** (weekly): fresh-DB rescan of the published sets.
 - **docs.yaml** (push to main touching docs or the store, and daily): builds the documentation site and deploys it to
   GitHub Pages.
