@@ -1,7 +1,7 @@
 chart:
   name: flux-instance
-  version: 0.65.0
-  upstreamTgzSha256: 375b74cf27be7ae36cc3e5d5fe14fb75741f44e104f87082c057e85e7500bb86
+  version: 0.66.0
+  upstreamTgzSha256: 9ea6701f53aeab3715ea2585ec6930b31bce4124cafcf2710ef341ac26077f47
 images:
   - source: ghcr.io/fluxcd/helm-controller:v1.7.3
     digest: sha256:c242ddc0cc273b3c9c40081e67245c5f3e943f24276792938a3185418f9d4ebd
