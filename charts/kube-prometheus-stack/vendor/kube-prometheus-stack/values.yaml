@@ -974,6 +974,12 @@ alertmanager:
     ##
     labelValueLengthLimit: 0
 
+    ## Store additional scrape_timeout_seconds, scrape_sample_limit and scrape_body_size_bytes series for each scrape.
+    ## Requires Prometheus 3.10.0+. The operator ignores this field on older versions.
+    ## Overrides prometheus.prometheusSpec.extraScrapeMetrics (the global setting requires Prometheus 2.32.0+).
+    ##
+    extraScrapeMetrics: ~
+
     ## proxyUrl: URL of a proxy that should be used for scraping.
     ##
     proxyUrl: ""
@@ -1043,7 +1049,7 @@ alertmanager:
     image:
       registry: quay.io
       repository: prometheus/alertmanager
-      tag: v0.35.1
+      tag: v0.35.1-distroless
       sha: ""
       pullPolicy: IfNotPresent
 
@@ -1057,9 +1063,11 @@ alertmanager:
     ##
     secrets: []
 
-    ## If false then the user will opt out of automounting API credentials.
+    ## Whether to mount a service account token into the Alertmanager Pods.
+    ## Alertmanager and its config-reloader do not call the Kubernetes API, so no token is mounted by default.
+    ## Set to true if you add containers to the Pods that need API credentials.
     ##
-    automountServiceAccountToken: true
+    automountServiceAccountToken: false
 
     ## ConfigMaps is a list of ConfigMaps in the same namespace as the Alertmanager object, which shall be mounted into the Alertmanager Pods.
     ## The ConfigMaps are mounted into /etc/alertmanager/configmaps/.
@@ -1348,6 +1356,14 @@ alertmanager:
     ## Use case is e.g. spanning an Alertmanager cluster across Kubernetes clusters with a single replica in each.
     forceEnableClusterMode: false
 
+    ## Automatic GOMEMLIMIT configuration (--auto-gomemlimit flags). Requires Alertmanager >= v0.35.0.
+    ## ratio must be greater than 0 and less than or equal to 1.
+    ## ref: https://github.com/prometheus-operator/prometheus-operator/blob/main/Documentation/api-reference/api.md#monitoring.coreos.com/v1.AutoGomemlimitSpec
+    autoGomemlimit: {}
+    #   enabled: true
+    #   ratio: "0.9"
+    #   refreshInterval: 1m
+
     ## Minimum number of seconds for which a newly created pod should be ready without any of its container crashing for it to
     ## be considered available. Defaults to 0 (pod will be considered available as soon as it is ready).
     minReadySeconds: 0
@@ -1509,6 +1525,7 @@ grafana:
   defaultDashboardsEditable: true
 
   ## Default interval for Grafana dashboards
+  ## Dashboards whose panels use an interval variable (e.g. $interval) keep it
   ##
   defaultDashboardsInterval: 1m
 
@@ -1809,6 +1826,12 @@ kubeApiServer:
     ##
     labelValueLengthLimit: 0
 
+    ## Store additional scrape_timeout_seconds, scrape_sample_limit and scrape_body_size_bytes series for each scrape.
+    ## Requires Prometheus 3.10.0+. The operator ignores this field on older versions.
+    ## Overrides prometheus.prometheusSpec.extraScrapeMetrics (the global setting requires Prometheus 2.32.0+).
+    ##
+    extraScrapeMetrics: ~
+
     ## proxyUrl: URL of a proxy that should be used for scraping.
     ##
     proxyUrl: ""
@@ -1929,6 +1952,12 @@ kubelet:
     ##
     labelValueLengthLimit: 0
 
+    ## Store additional scrape_timeout_seconds, scrape_sample_limit and scrape_body_size_bytes series for each scrape.
+    ## Requires Prometheus 3.10.0+. The operator ignores this field on older versions.
+    ## Overrides prometheus.prometheusSpec.extraScrapeMetrics (the global setting requires Prometheus 2.32.0+).
+    ##
+    extraScrapeMetrics: ~
+
     ## proxyUrl: URL of a proxy that should be used for scraping.
     ##
     proxyUrl: ""
@@ -1941,6 +1970,7 @@ kubelet:
     ## Bearer credentials used to scrape this component. Rendered as-is, so any field of the
     ## Prometheus Operator SafeAuthorization type can be set here. Set to null to scrape without
     ## authentication.
+    ## No credentials are sent when `https` is false.
     ## ref: https://github.com/prometheus-operator/prometheus-operator/blob/main/Documentation/api-reference/api.md#monitoring.coreos.com/v1.SafeAuthorization
     ##
     authorization:
@@ -2201,6 +2231,12 @@ kubeControllerManager:
     ##
     labelValueLengthLimit: 0
 
+    ## Store additional scrape_timeout_seconds, scrape_sample_limit and scrape_body_size_bytes series for each scrape.
+    ## Requires Prometheus 3.10.0+. The operator ignores this field on older versions.
+    ## Overrides prometheus.prometheusSpec.extraScrapeMetrics (the global setting requires Prometheus 2.32.0+).
+    ##
+    extraScrapeMetrics: ~
+
     ## proxyUrl: URL of a proxy that should be used for scraping.
     ##
     proxyUrl: ""
@@ -2223,6 +2259,8 @@ kubeControllerManager:
     ## Bearer credentials used to scrape this component. Rendered as-is, so any field of the
     ## Prometheus Operator SafeAuthorization type can be set here. Set to null to scrape without
     ## authentication.
+    ## The default token Secret below is not sent when scraping over http (`https: false`), as that would expose the
+    ## token in clear text. Credentials from any other Secret are still sent.
     ## ref: https://github.com/prometheus-operator/prometheus-operator/blob/main/Documentation/api-reference/api.md#monitoring.coreos.com/v1.SafeAuthorization
     ##
     authorization:
@@ -2316,6 +2354,12 @@ coreDns:
     ##
     labelValueLengthLimit: 0
 
+    ## Store additional scrape_timeout_seconds, scrape_sample_limit and scrape_body_size_bytes series for each scrape.
+    ## Requires Prometheus 3.10.0+. The operator ignores this field on older versions.
+    ## Overrides prometheus.prometheusSpec.extraScrapeMetrics (the global setting requires Prometheus 2.32.0+).
+    ##
+    extraScrapeMetrics: ~
+
     ## proxyUrl: URL of a proxy that should be used for scraping.
     ##
     proxyUrl: ""
@@ -2360,6 +2404,8 @@ coreDns:
     ## Bearer credentials used to scrape this component. Rendered as-is, so any field of the
     ## Prometheus Operator SafeAuthorization type can be set here. Set to null to scrape without
     ## authentication.
+    ## CoreDNS is scraped over http, so the default token Secret below is not sent, as that would expose the
+    ## token in clear text. Credentials from any other Secret are still sent.
     ## ref: https://github.com/prometheus-operator/prometheus-operator/blob/main/Documentation/api-reference/api.md#monitoring.coreos.com/v1.SafeAuthorization
     ##
     authorization:
@@ -2414,6 +2460,12 @@ kubeDns:
     ## Per-scrape limit on length of labels value that will be accepted for a sample. Only valid in Prometheus versions 2.27.0 and newer.
     ##
     labelValueLengthLimit: 0
+
+    ## Store additional scrape_timeout_seconds, scrape_sample_limit and scrape_body_size_bytes series for each scrape.
+    ## Requires Prometheus 3.10.0+. The operator ignores this field on older versions.
+    ## Overrides prometheus.prometheusSpec.extraScrapeMetrics (the global setting requires Prometheus 2.32.0+).
+    ##
+    extraScrapeMetrics: ~
 
     ## proxyUrl: URL of a proxy that should be used for scraping.
     ##
@@ -2474,6 +2526,8 @@ kubeDns:
     ## Bearer credentials used to scrape this component. Rendered as-is, so any field of the
     ## Prometheus Operator SafeAuthorization type can be set here. Set to null to scrape without
     ## authentication.
+    ## kube-dns is scraped over http, so the default token Secret below is not sent, as that would expose the
+    ## token in clear text. Credentials from any other Secret are still sent.
     ## ref: https://github.com/prometheus-operator/prometheus-operator/blob/main/Documentation/api-reference/api.md#monitoring.coreos.com/v1.SafeAuthorization
     ##
     authorization:
@@ -2558,6 +2612,12 @@ kubeEtcd:
     ##
     labelValueLengthLimit: 0
 
+    ## Store additional scrape_timeout_seconds, scrape_sample_limit and scrape_body_size_bytes series for each scrape.
+    ## Requires Prometheus 3.10.0+. The operator ignores this field on older versions.
+    ## Overrides prometheus.prometheusSpec.extraScrapeMetrics (the global setting requires Prometheus 2.32.0+).
+    ##
+    extraScrapeMetrics: ~
+
     ## proxyUrl: URL of a proxy that should be used for scraping.
     ##
     proxyUrl: ""
@@ -2611,6 +2671,8 @@ kubeEtcd:
     ## Bearer credentials used to scrape this component. Rendered as-is, so any field of the
     ## Prometheus Operator SafeAuthorization type can be set here. Set to null to scrape without
     ## authentication.
+    ## The default token Secret below is only sent when `scheme` is https, as it would otherwise expose the
+    ## token in clear text. Credentials from any other Secret are still sent.
     ## ref: https://github.com/prometheus-operator/prometheus-operator/blob/main/Documentation/api-reference/api.md#monitoring.coreos.com/v1.SafeAuthorization
     ##
     authorization:
@@ -2682,6 +2744,12 @@ kubeScheduler:
     ##
     labelValueLengthLimit: 0
 
+    ## Store additional scrape_timeout_seconds, scrape_sample_limit and scrape_body_size_bytes series for each scrape.
+    ## Requires Prometheus 3.10.0+. The operator ignores this field on older versions.
+    ## Overrides prometheus.prometheusSpec.extraScrapeMetrics (the global setting requires Prometheus 2.32.0+).
+    ##
+    extraScrapeMetrics: ~
+
     ## proxyUrl: URL of a proxy that should be used for scraping.
     ##
     proxyUrl: ""
@@ -2703,6 +2771,8 @@ kubeScheduler:
     ## Bearer credentials used to scrape this component. Rendered as-is, so any field of the
     ## Prometheus Operator SafeAuthorization type can be set here. Set to null to scrape without
     ## authentication.
+    ## The default token Secret below is not sent when scraping over http (`https: false`), as that would expose the
+    ## token in clear text. Credentials from any other Secret are still sent.
     ## ref: https://github.com/prometheus-operator/prometheus-operator/blob/main/Documentation/api-reference/api.md#monitoring.coreos.com/v1.SafeAuthorization
     ##
     authorization:
@@ -2837,6 +2907,12 @@ kubeProxy:
     ##
     labelValueLengthLimit: 0
 
+    ## Store additional scrape_timeout_seconds, scrape_sample_limit and scrape_body_size_bytes series for each scrape.
+    ## Requires Prometheus 3.10.0+. The operator ignores this field on older versions.
+    ## Overrides prometheus.prometheusSpec.extraScrapeMetrics (the global setting requires Prometheus 2.32.0+).
+    ##
+    extraScrapeMetrics: ~
+
     ## proxyUrl: URL of a proxy that should be used for scraping.
     ##
     proxyUrl: ""
@@ -2893,6 +2969,8 @@ kubeProxy:
     ## Bearer credentials used to scrape this component. Rendered as-is, so any field of the
     ## Prometheus Operator SafeAuthorization type can be set here. Set to null to scrape without
     ## authentication.
+    ## The default token Secret below is only sent when `https` is true, as it would otherwise expose the
+    ## token in clear text. Credentials from any other Secret are still sent.
     ## ref: https://github.com/prometheus-operator/prometheus-operator/blob/main/Documentation/api-reference/api.md#monitoring.coreos.com/v1.SafeAuthorization
     ##
     authorization:
@@ -2963,9 +3041,7 @@ prometheus-node-exporter:
     ##
     jobLabel: node-exporter
   releaseLabel: true
-  extraArgs:
-    - --collector.filesystem.mount-points-exclude=^/(dev|proc|sys|run/containerd/.+|var/lib/docker/.+|var/lib/kubelet/.+)($|/)
-    - --collector.filesystem.fs-types-exclude=^(autofs|binfmt_misc|bpf|cgroup2?|configfs|debugfs|devpts|devtmpfs|fusectl|hugetlbfs|iso9660|mqueue|nsfs|overlay|proc|procfs|pstore|rpc_pipefs|securityfs|selinuxfs|squashfs|sysfs|tracefs|erofs)$
+  extraArgs: []
   service:
     portName: http-metrics
     ipDualStack:
@@ -3275,7 +3351,9 @@ prometheusOperator:
       ## PromQL parser options to enable for the admission webhook when validating PrometheusRule resources.
       ## The options are passed to the prometheus-operator admission-webhook binary as a comma-separated --promql-options value.
       ## Requires prometheus-operator admission-webhook v0.91.0 or newer.
-      ## Valid values: experimental-functions, duration-expression-parsing, extended-range-selectors, binop-fill-modifiers.
+      ## Valid values: experimental-functions, binop-fill-modifiers, unquoted-utf8-names (v0.96.0 or newer).
+      ## Since v0.96.0, duration expressions and extended range selectors are always enabled, so
+      ## duration-expression-parsing and extended-range-selectors are deprecated and have no effect.
       ##
       promqlOptions: []
 
@@ -3371,16 +3449,18 @@ prometheusOperator:
           drop:
             - ALL
 
-      ## If false then the user will opt out of automounting API credentials.
+      ## The admission webhook only serves HTTPS and does not call the Kubernetes API, so no
+      ## service account token is mounted by default. Set to true if you add containers that need
+      ## API credentials.
       ##
-      automountServiceAccountToken: true
+      automountServiceAccountToken: false
 
     patch:
       enabled: true
       image:
         registry: ghcr.io
         repository: jkroepke/kube-webhook-certgen
-        tag: 1.11.1
+        tag: 1.11.4
         sha: ""
         pullPolicy: IfNotPresent
       ## Type of the secret created by the certgen job. Requires kube-webhook-certgen 1.11.0 or newer.
@@ -3397,6 +3477,11 @@ prometheusOperator:
       ##
       priorityClassName: ""
       ttlSecondsAfterFinished: 60
+      ## Maximum active time, in seconds, for each certificate creation and webhook patch Job.
+      ## Set a positive integer or leave null for no Job deadline.
+      activeDeadlineSeconds: null
+      ## Retry limit for each Job. Set to zero to disable retries or leave null for the Kubernetes default (6).
+      backoffLimit: null
       annotations: {}
       #   argocd.argoproj.io/hook: PreSync
       #   argocd.argoproj.io/hook-delete-policy: HookSucceeded
@@ -3416,12 +3501,13 @@ prometheusOperator:
         runAsUser: 2000
         seccompProfile:
           type: RuntimeDefault
-      ## Service account for Prometheus Operator Webhook Job Patch to use.
+      ## ServiceAccount shared by the certificate creation and webhook patch Jobs.
       ## ref: https://kubernetes.io/docs/tasks/configure-pod-container/configure-service-account/
       ##
       serviceAccount:
         create: true
         annotations: {}
+        ## Both Jobs use the mounted token to access the Kubernetes API.
         automountServiceAccountToken: true
 
     # Security context for create job container
@@ -3610,6 +3696,11 @@ prometheusOperator:
     selector: ""
     ## Use '{{ template "kube-prometheus-stack.fullname" . }}-kubelet' by default
     name: ""
+    ## Grant write access to endpoints and endpointslices through a Role in the namespace above instead of cluster-wide.
+    ## Requires permission to create Roles and RoleBindings in that namespace, which some platforms deny for kube-system.
+    ## Can not be combined with --kubelet-service in extraArgs: set namespace and name here instead.
+    ##
+    namespacedRole: false
 
   ## Create Endpoints objects for kubelet targets.
   kubeletEndpointsEnabled: true
@@ -3618,6 +3709,9 @@ prometheusOperator:
 
   ## Extra arguments to pass to prometheusOperator
   # https://github.com/prometheus-operator/prometheus-operator/blob/main/Documentation/platform/operator.md
+  ## Disable the /debug/pprof endpoints of prometheus-operator (--disable-pprof)
+  disablePprof: false
+
   extraArgs: []
   #  - --labels="cluster=talos-cluster"
 
@@ -3659,6 +3753,12 @@ prometheusOperator:
     ## Per-scrape limit on length of labels value that will be accepted for a sample. Only valid in Prometheus versions 2.27.0 and newer.
     ##
     labelValueLengthLimit: 0
+
+    ## Store additional scrape_timeout_seconds, scrape_sample_limit and scrape_body_size_bytes series for each scrape.
+    ## Requires Prometheus 3.10.0+. The operator ignores this field on older versions.
+    ## Overrides prometheus.prometheusSpec.extraScrapeMetrics (the global setting requires Prometheus 2.32.0+).
+    ##
+    extraScrapeMetrics: ~
 
     ## Scrape timeout. If not set, the Prometheus default scrape timeout is used.
     scrapeTimeout: ""
@@ -3800,6 +3900,8 @@ prometheusOperator:
     # if not set appVersion field from Chart.yaml is used
     tag: ""
     sha: ""
+    ## Use the distroless variant of the image (`<appVersion>-distroless`). Ignored when tag is set.
+    distroless: false
     pullPolicy: IfNotPresent
 
   ## Prometheus image to use for prometheuses managed by the operator
@@ -3827,6 +3929,8 @@ prometheusOperator:
       # if not set appVersion field from Chart.yaml is used
       tag: ""
       sha: ""
+      ## Use the distroless variant of the image (`<appVersion>-distroless`). Ignored when tag is set.
+      distroless: false
 
     # add prometheus config reloader liveness and readiness probe. Default: false
     enableProbe: false
@@ -3867,6 +3971,7 @@ prometheusOperator:
 
   ## Feature gates to enable/disable operator features, rendered as --feature-gates=<key>=<value>.
   ## See https://prometheus-operator.dev/docs/platform/operator/ (`-feature-gates`)
+  ## PrometheusAgentDaemonSet also lets the operator manage DaemonSets, when global.rbac.create is true.
   ## Example:
   ##   featureGates:
   ##     PrometheusAgentDaemonSet: true
@@ -3956,6 +4061,9 @@ prometheus:
   ## When enabled, the class is appended to `prometheusSpec.scrapeClasses` and each control-plane
   ## ServiceMonitor selects it in place of its `serviceMonitor.authorization`. A ServiceMonitor whose `serviceMonitor.scrapeClass` names a
   ## different class keeps its own `authorization`.
+  ## Components scraped over http (coreDns, kubeDns, by default kubeEtcd and kubeProxy, and any other component
+  ## with `https: false`) select a second class instead, named `<name>-http`. It has the same settings but no `authorization`, so that the token
+  ## is not sent in clear text.
   ## The default authorization reads the Prometheus pod's projected service account token, which the
   ## kubelet rotates, so no long-lived token is needed; set `serviceAccount.createTokenSecret` to false
   ## once every control-plane component uses this class.
@@ -4282,6 +4390,65 @@ prometheus:
     #   - thanos-gateway.domain.com
     #
 
+  # -- BETA: Configure Gateway API routes for the Thanos sidecar Store API.
+  # More routes can be added by adding a dictionary key like the 'main' route.
+  # Routes target the thanos-discovery Service created by prometheus.thanosService
+  # (enable that as well). kind defaults to HTTPRoute so existing HTTP/HTTPS
+  # Gateway listeners work; set kind: GRPCRoute when the parent listener is GRPC.
+  # Be aware that this is an early beta of this feature,
+  # kube-prometheus-stack does not guarantee this works and is subject to change.
+  # Being BETA this can/will change in the future without notice, do not use unless you want to take that risk
+  # [[ref]](https://gateway-api.sigs.k8s.io/reference/spec/#gateway.networking.k8s.io%2fv1alpha2)
+  thanosRoute:
+    main:
+      # -- Enables or disables the route
+      enabled: false
+
+      # -- Set the route apiVersion, e.g. gateway.networking.k8s.io/v1 or gateway.networking.k8s.io/v1alpha2
+      apiVersion: gateway.networking.k8s.io/v1
+      # -- Set the route kind
+      # Valid options are GRPCRoute, HTTPRoute, TCPRoute, TLSRoute, UDPRoute
+      kind: HTTPRoute
+
+      annotations: {}
+      labels: {}
+
+      hostnames: []
+      # - thanos-sidecar.example.com
+      parentRefs: []
+      # - name: acme-gw
+      #   sectionName: grpc
+
+      # -- create http route for redirect (https://gateway-api.sigs.k8s.io/guides/http-redirect-rewrite/#http-to-https-redirects)
+      ## Take care that you only enable this on the http listener of the gateway to avoid an infinite redirect.
+      ## matches, filters and additionalRules will be ignored if this is set to true. Be are
+      httpsRedirect: false
+
+      matches:
+        - path:
+            type: PathPrefix
+            value: /
+
+      ## Filters define the filters that are applied to requests that match this rule.
+      filters: []
+
+      ## Timeouts for the generated HTTPRoute backend rule.
+      ## Requires Gateway API CRDs and a controller that support HTTPRoute timeouts.
+      timeouts: {}
+      # request: 120s
+      # backendRequest: 60s
+
+      ## Session persistence configuration for the route rule.
+      sessionPersistence: {}
+      # sessionName: route
+      # type: Cookie
+      # absoluteTimeout: 12h
+      # cookieConfig:
+      #   lifetimeType: Permanent
+
+      ## Additional custom rules that can be added to the route
+      additionalRules: []
+
   ## ExtraSecret can be used to store various data in an extra secret
   ## (use it for example to store hashed basic auth credentials)
   extraSecret:
@@ -4521,6 +4688,12 @@ prometheus:
     ##
     labelValueLengthLimit: 0
 
+    ## Store additional scrape_timeout_seconds, scrape_sample_limit and scrape_body_size_bytes series for each scrape.
+    ## Requires Prometheus 3.10.0+. The operator ignores this field on older versions.
+    ## Overrides prometheus.prometheusSpec.extraScrapeMetrics (the global setting requires Prometheus 2.32.0+).
+    ##
+    extraScrapeMetrics: ~
+
     ## scheme: HTTP scheme to use for scraping. Can be used with `tlsConfig` for example if using istio mTLS.
     scheme: ""
 
@@ -4687,7 +4860,7 @@ prometheus:
     image:
       registry: quay.io
       repository: prometheus/prometheus
-      tag: v3.16.0-distroless
+      tag: v3.17.0-distroless
       sha: ""
       pullPolicy: IfNotPresent
 
@@ -4786,6 +4959,11 @@ prometheus:
     ## ref: https://github.com/prometheus-operator/prometheus-operator/blob/main/Documentation/api-reference/api.md#queryspec
     ##
     query: {}
+
+    ## Minimum number of rule ConfigMap volumes mounted in each Prometheus Pod. Reserving volumes avoids a Pod rollout
+    ## when the number of generated rule ConfigMaps changes within this minimum. Operator default is 3; 0 mounts only the
+    ## generated ConfigMaps. Not used in agent mode.
+    ruleConfigMapsMinimumCount: ~
 
     ## If nil, select own namespace. Namespaces to be selected for PrometheusRules discovery.
     ruleNamespaceSelector: {}
@@ -5063,12 +5241,22 @@ prometheus:
     ## appended, the user is responsible to make sure it is valid. Note that using this feature may expose the possibility
     ## to break upgrades of Prometheus. It is advised to review Prometheus release notes to ensure that no incompatible
     ## scrape configs are going to break Prometheus after the upgrade.
-    ## AdditionalScrapeConfigs can be defined as a list or as a templated string.
+    ## AdditionalScrapeConfigs can be a list, a templated string or a map.
+    ## Use a map to merge jobs and their fields across values files. Nested lists are replaced.
+    ## Jobs are rendered in key order. An omitted, null, or empty job_name defaults to the map key.
+    ## Set job_name to null to clear an inherited name, or set the entire job to null to remove it.
+    ##
+    additionalScrapeConfigs: null
+    # additionalScrapeConfigs:
+    #   api:
+    #     scrape_interval: 30s
+    #     static_configs:
+    #       - targets: ["api:8080"]
     ##
     ## The scrape configuration example below will find master nodes, provided they have the name .*mst.*, relabel the
     ## port to 2379 and allow etcd scraping provided it is running on all Kubernetes master nodes
     ##
-    additionalScrapeConfigs: []
+    # additionalScrapeConfigs:
     # - job_name: kube-etcd
     #   kubernetes_sd_configs:
     #     - role: node
@@ -5253,8 +5441,11 @@ prometheus:
     portName: "http-web"
 
     ## ArbitraryFSAccessThroughSMs configures whether configuration based on a service monitor can access arbitrary files
-    ## on the file system of the Prometheus container e.g. bearer token files.
-    arbitraryFSAccessThroughSMs: false
+    ## on the file system of the Prometheus container e.g. bearer token files or certificate files.
+    ## Default is to allow access.
+    arbitraryFSAccessThroughSMs: {}
+    ## Set the following value to restrict arbitrary file access
+    # deny: true
 
     ## OverrideHonorLabels if set to true overrides all user configured honor_labels. If HonorLabels is set in ServiceMonitor
     ## or PodMonitor to true, this overrides honor_labels to false.
@@ -5716,6 +5907,11 @@ thanosRuler:
     create: true
     name: ""
     annotations: {}
+    ## The ThanosRuler resource has no automountServiceAccountToken field, so the ThanosRuler Pods
+    ## follow this ServiceAccount setting. Thanos Ruler and its config-reloader sidecar do not call
+    ## the Kubernetes API, so no token is mounted by default. Set to true if you add containers that
+    ## need API credentials.
+    automountServiceAccountToken: false
 
   ## Configure pod disruption budgets for ThanosRuler
   ## ref: https://kubernetes.io/docs/tasks/run-application/configure-pdb/#specifying-a-poddisruptionbudget
@@ -5892,6 +6088,12 @@ thanosRuler:
     ## Per-scrape limit on length of labels value that will be accepted for a sample. Only valid in Prometheus versions 2.27.0 and newer.
     ##
     labelValueLengthLimit: 0
+
+    ## Store additional scrape_timeout_seconds, scrape_sample_limit and scrape_body_size_bytes series for each scrape.
+    ## Requires Prometheus 3.10.0+. The operator ignores this field on older versions.
+    ## Overrides prometheus.prometheusSpec.extraScrapeMetrics (the global setting requires Prometheus 2.32.0+).
+    ##
+    extraScrapeMetrics: ~
 
     ## proxyUrl: URL of a proxy that should be used for scraping.
     ##

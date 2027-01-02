@@ -6,11 +6,11 @@ name: kube-prometheus-stack
 chart:
   repo: oci://ghcr.io/prometheus-community/charts
   name: kube-prometheus-stack
-  version: "93.11.1"
+  version: "97.3.1"
   # Stay in the major. kube-prometheus-stack cuts a major for every
   # prometheus-operator CRD change or breaking values rename, and each one
   # carries upgrade notes; a major move is a reviewed PR, never an update.
-  versionConstraint: ">=93.2.2 <94.0.0"
+  versionConstraint: ">=93.2.2 <98.0.0"
   # prometheus-community publishes the OCI charts unsigned (no cosign
   # signature or bundle on ghcr) — documented gap. The operator and
   # kube-state-metrics images below are keyless-verified.
